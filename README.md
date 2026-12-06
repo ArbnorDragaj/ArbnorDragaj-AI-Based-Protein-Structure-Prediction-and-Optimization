@@ -94,7 +94,7 @@ Nëse mungon Tkinter, instalojeni nga paketat e sistemit për shpërndarjen tuaj
 
 Zmadhimi ndryshon vetëm kamerën; koordinatat, lidhjet dhe energjia e proteinës mbeten të njëjta. Boshtet X, Y, Z dhe rrjeta koordinative janë të dukshme. Rrota e mausit lejon zmadhim nga 0.6 deri në 1.8 herë kundrejt pamjes fillestare.
 
-Butoni **Grafikët e eksperimenteve** hap një dritare ku mund të zgjedhësh energjinë, kohën, memorien Python, kandidatët ose konvergjencën. Grafikët lexohen nga skedarët PNG në `rezultate/`; janë rezultate të eksperimenteve të ruajtura, jo të simulimit aktual. Për t'i përditësuar, ekzekuto `python -m eksperimente.eksperimente` dhe hape përsëri dritaren e grafikëve. Me `python -m eksperimente.eksperimente --vetem-grafiket` rivizaton grafikët nga të dhënat e ruajtura pa përsëritur matjet. Nëse mungojnë të gjithë grafikët, aplikacioni shfaq udhëzimin për krijimin e tyre.
+Butoni **Grafikët e eksperimenteve** hap një dritare ku mund të zgjedhësh energjinë, kohën, memorien Python, kandidatët ose konvergjencën. Grafikët lexohen nga skedarët PNG në `rezultate/`; janë rezultate të eksperimenteve të ruajtura, jo të simulimit aktual. Për seri të re përdor `python -m eksperimente.eksperimente --dalja rezultate_te_reja`. GUI-ja lexon serinë e vendosur te `rezultate/`. Me `python -m eksperimente.eksperimente --vetem-grafiket` rivizaton grafikët nga të dhënat e ruajtura pa përsëritur matjet. Nëse mungojnë të gjithë grafikët, aplikacioni shfaq udhëzimin për krijimin e tyre.
 
 Zgjedhësi ndryshon strukturën e shfaqur; nuk e nis algoritmin veçmas. Grafiku paraqet rezultatin përfundimtar, jo çdo lëvizje gjatë kërkimit.
 
@@ -161,23 +161,23 @@ Pruning (%) = 100 × kandidatët e hequr nga Beam / kandidatët validë
 
 Nëse nuk ka kandidatë validë, shfaqet 0%. Për energjinë, një tejkalim numerik refuzohet me mesazh gabimi në vend të kthimit të inf/NaN. Kjo përqindje lidhet me kandidatët **e gjeneruar**, jo me të gjithë hapësirën teorike të strukturave, e cila nuk është numëruar.
 
-Koha kryesore matet me `time.perf_counter()` pa vizatimin dhe pa `tracemalloc`. Memoria matet në një **proces të veçantë**, duke riekzekutuar algoritmin me `tracemalloc`. Ajo është kulmi i alokimeve Python të gjurmuara, jo RSS ose memoria totale e procesit. Meqë matja është ekzekutim tjetër dhe kufiri kohor ende zbatohet, numri i kandidatëve mund të ndryshojë; ai shfaqet veçmas.
+Koha kryesore matet me `time.perf_counter()` pa vizatimin dhe pa `tracemalloc`. Memoria matet në një **proces të veçantë**, duke riekzekutuar algoritmin me `tracemalloc`. Ajo është kulmi i alokimeve Python të gjurmuara, jo RSS ose memoria totale e procesit. Në GUI, me kufi kohor të shkurtër, numri i kandidatëve të memories mund të ndryshojë dhe shfaqet veçmas. Seria eksperimentale për dorëzim kontrollon përputhjen e punës.
 
 ## Eksperimentet dhe grafikët
 
 Nga dosja e projektit në Windows:
 
 ```powershell
-.\.venv\Scripts\python.exe -m eksperimente.eksperimente
+.\.venv\Scripts\python.exe -m eksperimente.eksperimente --dalja rezultate_te_reja
 ```
 
 Në Linux:
 
 ```bash
-.venv/bin/python -m eksperimente.eksperimente
+.venv/bin/python -m eksperimente.eksperimente --dalja rezultate_te_reja
 ```
 
-Seria përdor gjatësi **6, 10, 18, 30, 60 dhe 100** dhe tri familje: hidrofobike, të përziera dhe polare. SA përdor pesë seed-e (1–5); Beam përsëritet pesë herë për matjen e ndryshimit kohor. Gjithsej **180 ekzekutime** me peshë 1, buxhet 3000, kufi 1 sekondë për algoritëm dhe Beam width 20. Rendi SA/Beam alternohet. Memoria riekzekutohet në proces të veçantë për çdo matje, me të njëjtin seed; mbetet matje e veçantë dhe mund të ketë numër tjetër kandidatëve për shkak të kufirit kohor.
+Seria përdor gjatësi **6, 10, 18, 30, 60 dhe 100** dhe tri familje: hidrofobike, të përziera dhe polare. SA përdor pesë seed-e (1–5); Beam përsëritet pesë herë për matjen e ndryshimit kohor. Gjithsej **180 ekzekutime** me peshë 1, buxhet 3000, afat sigurie 30 sekonda për algoritëm dhe Beam width 20. Rendi SA/Beam alternohet. Memoria riekzekutohet në proces të veçantë për çdo matje, me të njëjtin seed. Seria publikohet vetëm nëse numri i kandidatëve dhe energjia përputhen me ekzekutimin kryesor.
 
 - `rezultatet.csv`: matjet individuale, seed-et, ndalimi, plotësimi rezervë dhe numëruesit.
 - `permbledhja.csv`: mesatarja dhe devijimi standard i mostrës për pesë përsëritjet.
@@ -190,7 +190,7 @@ Nëntë grafikët përfshijnë energjinë, kohën, memorien, kandidatët, konver
 
 **Pruning global:** `referenca.py` numëron të gjitha strukturat valide me origjinën dhe lidhjen e parë të fiksuar në +x, deri në gjatësi 8. Numërohen strukturat që bien nën prefikset e hequra para nivelit final. Kjo mat strukturat e përjashtuara nga zgjerimi Beam; disa mund të jenë vlerësuar si plotësime rezervë. Nuk ngatërrohet me përqindjen lokale të kandidatëve. Për SA nuk raportohet përqindje globale pruning-u. Kufiri 8 është vetëm për referencën ekzakte, jo për algoritmet kryesore.
 
-**Riekzekutimi i eksperimenteve zëvendëson skedarët e gjeneruar në `rezultate/`.** Për verifikimin e të dhënave të ruajtura:
+**Matjet ekzistuese nuk mbishkruhen.** Për seri të re përdor `python -m eksperimente.eksperimente --dalja rezultate_te_reja`. Seria publikohet vetëm pas verifikimit. Për verifikimin e të dhënave të ruajtura:
 
 ```powershell
 .\.venv\Scripts\python.exe -m eksperimente.verifiko_rezultatet
@@ -198,9 +198,9 @@ Nëntë grafikët përfshijnë energjinë, kohën, memorien, kandidatët, konver
 
 ## Sekuenca nga CSV / FASTA dhe dataset-e lokale
 
-**Importo CSV / FASTA** lejon zgjedhjen e një sekuence nga skedari lokal. Në CSV përdor një kolonë `sequence`, `seq` ose `sekuenca`; kolonat `id`, `pdb_id` ose `name` mund të japin identifikuesin. FASTA pranon titujt `>` dhe sekuenca në disa rreshta. Shkronjat e vogla normalizohen. Shkronjat jashtë 20 aminoacideve standarde, përfshirë X/B/Z, refuzohen pa u fshirë nga zinxhiri.
+GUI-ja pranon sekuencën manualisht. Butonat e importimit dhe eksportimit janë hequr sipas kërkesës; pamja 3D, zoom-i, krahasimi dhe konvergjenca ruhen.
 
-Përzgjedhësi i GUI-së paraqet deri në 500 sekuencat e para dhe njofton kur ka më shumë. Ky është kufi i listës së përzgjedhjes, jo i gjatësisë së proteinës. Importimi nuk nis algoritmet automatikisht. Nëse e ndryshon sekuencën manualisht, lidhja me burimin e importuar hiqet.
+Leximi CSV/FASTA dhe eksporti mbeten mjete nga terminali. CSV përdor kolonën `sequence`, `seq` ose `sekuenca`; `id`, `pdb_id` ose `name` japin identifikuesin. FASTA përdor tituj `>` dhe mund të ketë sekuenca në disa rreshta. Inputet jashtë 20 aminoacideve refuzohen pa shkurtim. Gabimet e parserit CSV shfaqen si gabime të kuptueshme; për fusha shumë të gjata rekomandohet FASTA.
 
 Për një seri eksperimentesh nga dataset-i i shkarkuar, përdor:
 
@@ -212,7 +212,7 @@ Për një emër tjetër kolone përdor `--kolona emri_kolones`. Mund të caktosh
 
 Kjo mund të përdoret me një CSV/FASTA të shkarkuar nga Kaggle ose burime të tjera. Projekti nuk shkarkon automatikisht dataset dhe nuk pretendon se testet sintetike janë të dhëna reale. Përdoruesi zgjedh dataset-in, dokumenton prejardhjen/lejen e përdorimit dhe siguron që kolona përmban sekuencën e duhur. Përdoren vetëm sekuencat; nuk matet saktësia kundrejt strukturave biologjike eksperimentale dhe nuk trajnohet model ML.
 
-**Eksporto rezultatet** ruan krahasimin e fundit si JSON me parametrat e përdorur, historitë, koordinatat dhe matjet e memories, ose si CSV vetëm me koordinatat. Ndryshimi i fushave pas ekzekutimit nuk ndryshon konfigurimin e rezultatit të eksportuar. **Konvergjenca e rezultatit** hap historitë e ekzekutimit të fundit, veçmas nga grafikët e serisë së eksperimenteve.
+Eksportimi JSON/CSV bëhet nga `python -m aplikacioni.krahaso` ose `python -m eksperimente.dataset`. JSON ruan parametrat, strukturat, historitë dhe memorien. Dështimi i matjes ndihmëse të memories raportohet veçmas dhe nuk hedh rezultatet e algoritmeve. **Konvergjenca e rezultatit** në GUI hap historinë e simulimit aktual.
 
 ## Testet
 
@@ -247,6 +247,7 @@ Testet kontrollojnë inputin, vlefshmërinë, përplasjet, lidhjet e prishura, e
 ## Struktura e projektit
 
 ```text
+├── NIS_PROJEKTIN.cmd        # Nisja e shpejtë në Windows
 ├── main.py                 # Nisja e GUI-së: python main.py
 ├── kontrollo.py            # Kontrolli i plotë: python kontrollo.py
 ├── aplikacioni/            # GUI, algoritmet, importi/eksporti dhe matja
@@ -268,3 +269,21 @@ Për të kuptuar kodin, fillo me `aplikacioni/proteina.py`, vazhdo me `aplikacio
 - Një kufi kohor mund të tejkalohet pak nga një hap që është duke u kryer.
 - Matja me `tracemalloc` nuk përfshin çdo alokim native dhe nuk duhet interpretuar si memorie totale e procesit.
 - Ndërfaqja shfaq rezultatet pasi përfundon ose ndalet krahasimi; konvergjenca e rezultatit të fundit hapet nga butoni përkatës. Nuk shfaqet animacion live i lëvizjeve.
+
+## Versioni për dorëzim
+
+Për nisje të shpejtë në Windows përdor `NIS_PROJEKTIN.cmd`. Në nisjen e parë krijohet mjedisi .venv dhe instalohen varësitë; nevojitet Python dhe internet për atë hap. Për instalim manual përdor komandat më sipër.
+
+Memoria e serisë përfundimtare matet me të njëjtin buxhet propozimesh dhe të njëjtin seed; verifikohet që numri i kandidatëve dhe energjia përputhen. Afati 30 s shërben si kufi sigurie. Një propozim SA dhe një zgjerim Beam ende nuk janë njësi të barabarta pune; vlerësimet shtesë Beam ruhen veçmas. Ky protokoll nuk është studim me kohë të barabartë.
+
+Verifikuesi kontrollon çelësat unikë, numëruesit, energjinë e pavarur, statistikat, pruning-un ekzakt, koordinatat/historitë e provave width dhe dekodimin e nëntë PNG-ve. Kontrollet mbeten aktive me `python -O`. SHA-256 i tekstit normalizohet për LF/CRLF/BOM, që shkarkimi/klonimi në Windows ose Linux të mos e bëjë serinë të pavlefshme vetëm nga fundet e rreshtave. Hash-et nuk janë nënshkrim sigurie.
+
+Pas ndryshimit të kodit Python, rigjenero serinë në dosje të re përpara dorëzimit. Manifesti lidh rezultatet me versionin prodhues të kodit. `requirements-lock.txt` regjistron versionet e mjedisit të testuar Python 3.14; për instalim të përgjithshëm përdoret `requirements.txt`.
+
+Shih [kontrollin përfundimtar](dokumentacioni/KONTROLLI_DOREZIMIT.md) për ndryshimet dhe provat reale.
+
+## Referenca akademike
+
+- Lau dhe Dill (1989), [A lattice statistical mechanics model of the conformational and sequence spaces of proteins](https://pubs.acs.org/doi/10.1021/ma00200a030): motivimi i modelit HP. Ndarja konkrete e 20 aminoacideve në këtë projekt është supozim i deklaruar i modelit edukativ.
+- Kirkpatrick, Gelatt dhe Vecchi (1983), [Optimization by Simulated Annealing](https://doi.org/10.1126/science.220.4598.671).
+- Lowerre (1976), [The HARPY Speech Recognition System, CMU](https://www.csd.cs.cmu.edu/academics/doctoral/degrees-conferred/bruce-lowerre): referencë historike për beam search. Heuristika e prefikseve dhe plotësimi i proteinës janë zgjedhje të këtij implementimi.

@@ -27,8 +27,15 @@ def lexo_fasta(path):
 
 
 def lexo_csv(path, kolona=None):
+    try:
+        yield from _lexo_csv(path,kolona)
+    except csv.Error as error:
+        raise ValueError(f'CSV nuk lexohet: {error}. Për fusha shumë të gjata përdor FASTA.') from error
+
+
+def _lexo_csv(path, kolona=None):
     with open(path, newline='', encoding='utf-8-sig') as f:
-        reader = csv.DictReader(f)
+        reader = csv.DictReader(f,strict=True)
         headers = reader.fieldnames or []
         if len(set(headers)) != len(headers):
             raise ValueError('CSV ka emra kolonash të përsëritur.')

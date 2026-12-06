@@ -123,6 +123,7 @@ class Rezultati:
     prefikse_te_hequra: list = field(default_factory=list)
     plota_te_gjeneruara: int = 0
     plotesime_te_vleresuara: int = 0
+    thellesia_maksimale: int = 0
 
 def ploteso_drejt(prefiksi, n):
     """Provo gjashtë bishta të drejtë; mungesa e tyre nuk provon pamundësi."""
@@ -166,6 +167,7 @@ def simulated_annealing(sekuenca, pesha, kufiri, sekonda, seed=42, *, ndalo=None
                         r.historia.append((r.gjeneruar, e_mire))
             temperatura = max(1e-9, temperatura*0.995)
     r.pikat, r.energjia = me_e_mira, e_mire
+    r.thellesia_maksimale = len(sekuenca)
     r.koha = time.perf_counter()-fillimi
     r.arsyeja = 'U arrit buxheti.' if r.gjeneruar >= kufiri else ('U arrit koha.' if len(sekuenca)>2 else 'Zinxhir i shkurtër.')
     if ndalo is not None and ndalo.is_set():
@@ -182,6 +184,7 @@ def beam_search(sekuenca, pesha, kufiri, sekonda, gjeresia=30, *, gjurmo_pruning
     me_e_mira = zinxhiri(n)
     e_mire = energjia(sekuenca, me_e_mira, pesha)
     r = Rezultati('Beam Search', sekuenca, me_e_mira, e_mire, rezerve=n>2, historia=[(0,e_mire)])
+    r.thellesia_maksimale = min(n,2)
     if n > 2:
         beam = [[(0,0,0),(1,0,0)]]
         perfundoi = True
@@ -205,6 +208,7 @@ def beam_search(sekuenca, pesha, kufiri, sekonda, gjeresia=30, *, gjurmo_pruning
                         continue
                     r.valide += 1
                     i_ri = prefiksi + [p]
+                    r.thellesia_maksimale = max(r.thellesia_maksimale,len(i_ri))
                     e = energjia(sekuenca[:len(i_ri)], i_ri, pesha)
                     kandidatet.append((e, tuple(i_ri)))
                     if len(i_ri) == n:

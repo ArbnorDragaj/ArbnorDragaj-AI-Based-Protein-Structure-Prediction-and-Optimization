@@ -44,9 +44,9 @@ Buxheti dhe koha kontrollohen mes hapave, jo gjatë çdo operacioni; inicializim
 
 ## Protokolli eksperimental
 
-Gjatësitë: 6,10,18,30,60,100. Familjet: hidrofobike, të përziera dhe polare. Pesë seed-e SA (1–5) dhe pesë përsëritje Beam për rast: 180 matje. Parametrat: pesha 1, buxheti 3000 propozime, koha 1 s për algoritëm, B=20. Rendi i algoritmeve alternohet. Beam është determinist kur ndërpritet nga i njëjti buxhet; koha dhe ndërprerja kohore mund të ndryshojnë mes përsëritjeve.
+Gjatësitë: 6,10,18,30,60,100. Familjet: hidrofobike, të përziera dhe polare. Pesë seed-e SA (1–5) dhe pesë përsëritje Beam për rast: 180 matje. Parametrat: pesha 1, buxheti 3000 propozime, afati i sigurisë 30 s për algoritëm, B=20. Rendi i algoritmeve alternohet. Beam është determinist kur ndërpritet nga i njëjti buxhet; koha dhe ndërprerja kohore mund të ndryshojnë mes përsëritjeve.
 
-Koha matet pa vizatim dhe pa tracemalloc. Për çdo matje, memoria riekzekutohet në proces të veçantë me të njëjtin seed dhe parametra. Është peak i alokimeve Python të gjurmuara, jo RSS ose RAM i plotë. Ngadalësimi i tracemalloc dhe kufiri kohor mund të ndryshojnë numrin e kandidatëve dhe energjinë; të dyja ruhen veçmas. Përsëritjet Beam nuk janë raste të pavarura rastësore të zgjidhjes: shërbejnë për ndryshueshmërinë e performancës.
+Koha matet pa vizatim dhe pa tracemalloc. Për çdo matje, memoria riekzekutohet në proces të veçantë me të njëjtin seed dhe parametra. Është peak i alokimeve Python të gjurmuara, jo RSS ose RAM i plotë. Për serinë përfundimtare afati 30 s lejon përfundimin e buxhetit; numri i kandidatëve dhe energjia e riekzekutimit kontrollohen për përputhje. Nëse afati pengon matjen e krahasueshme, seria nuk publikohet si e verifikuar. Përsëritjet Beam nuk janë raste të pavarura rastësore të zgjidhjes: shërbejnë për ndryshueshmërinë e performancës.
 
 `permbledhja.csv` dhe vijat e gabimit japin mesatare ±1 devijim standard të mostrës, jo interval besueshmërie. Konvergjenca jep energjinë më të mirë sipas kandidatëve, për çdo familje/gjatësi; pas ndalimit mbahet rezultati final. Për kohën e përmirësimit ruhet veçmas `koha_me_e_mire_s`. Një kandidat SA dhe një zgjerim Beam nuk janë e njëjta sasi pune.
 
@@ -58,15 +58,21 @@ Tabela gjenerohet nga të dhënat reale. Për interpretim përdoren bashkë ener
 
 | Familja | Algoritmi | E më e mirë | E mesatare | Koha mesatare (s) | Peak Python mesatar (KiB) | Plotësime rezervë / 5 |
 |---|---|---:|---:|---:|---:|---:|
-| hidrofobike | SA | -66 | -60.00 | 0.6946 | 61.3 | 0 |
-| hidrofobike | Beam | -30 | -30.00 | 0.1784 | 294.7 | 5 |
-| përzier | SA | -27 | -23.40 | 0.5709 | 61.9 | 0 |
-| përzier | Beam | -14 | -14.00 | 0.1686 | 313.2 | 5 |
-| polare | SA | 0 | 0.00 | 0.7839 | 53.7 | 0 |
-| polare | Beam | 0 | 0.00 | 0.1368 | 319.6 | 5 |
+| hidrofobike | SA | -66 | -60.00 | 0.7780 | 61.5 | 0 |
+| hidrofobike | Beam | -30 | -30.00 | 0.1859 | 294.0 | 5 |
+| përzier | SA | -27 | -23.40 | 0.6553 | 62.1 | 0 |
+| përzier | Beam | -14 | -14.00 | 0.1594 | 312.4 | 5 |
+| polare | SA | 0 | 0.00 | 0.7657 | 55.9 | 0 |
+| polare | Beam | 0 | 0.00 | 0.1461 | 318.9 | 5 |
 
 ## Verifikimi dhe kufizimet
 
 `python -m unittest discover -s testet -v` ekzekuton kontrollet e modelit dhe algoritmeve. `python -m eksperimente.verifiko_rezultatet` kontrollon koordinatat dhe energjinë e 180 rezultateve me llogaritje të pavarur, numëruesit, historitë monotone, përmbledhjet statistikore, 18 referencat dhe praninë e grafikëve. Të dhënat e plota ruhen, jo vetëm imazhet.
 
 Këto kontrolle rrisin besueshmërinë, por nuk garantojnë mungesë absolute gabimesh. HP mbetet thjeshtim; SA/Beam nuk garantojnë optimum për rastet e përgjithshme. Kufizimet strukturore shtesë dhe hibridi janë opsionale në detyrë dhe nuk janë shtuar. Python dhe Matplotlib nuk zëvendësojnë algoritmet: kërkimi dhe modeli janë implementuar në projekt; Matplotlib vizaton.
+
+## Përforcimi për dorëzim
+
+Energjia, lëvizjet dhe vendimet e SA/Beam ruhen. Shtohet `thellesia_maksimale` si metrikë diagnostike për të dalluar zgjerimin konstruktiv nga plotësimi rezervë. Dështimi i memories nuk hedh strukturat; kërkesa e procesit dërgohet përmes stdin, duke shmangur kufirin e komandës në Windows.
+
+Verifikimi përdor kushte eksplicite edhe me -O; kontrollon integritetin dhe kuptimin e të dhënave. Pruning-u global rillogaritet me enumerim ekzakt dhe prefikset reale të hequra. Provat e gjerësisë ruajnë koordinatat dhe historitë. Seritë shkruhen në dosje pune, verifikohen dhe pastaj publikohen; një seri ekzistuese nuk mbishkruhet.

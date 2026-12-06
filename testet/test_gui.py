@@ -96,4 +96,32 @@ class TestGui(unittest.TestCase):
         window=hap_konvergjencen(self.root,self.app.rezultatet)
         self.root.update()
         self.assertTrue(window.winfo_exists())
+        window.update_idletasks()
         window.destroy()
+
+    def test_butonat_e_hequr_nuk_shfaqen(self):
+        def tekstet(widget):
+            found=[]
+            for child in widget.winfo_children():
+                if 'text' in child.keys(): found.append(str(child['text']))
+                found.extend(tekstet(child))
+            return found
+        labels=tekstet(self.root)
+        self.assertNotIn('Importo CSV / FASTA',labels)
+        self.assertNotIn('Eksporto rezultatet',labels)
+
+    def test_memoria_e_deshtuar_ruan_rezultatet_dhe_pamjen(self):
+        self.app.fushat['sekuenca'].set('AAAA')
+        self.app.fushat['tentativa'].set('50')
+        with patch('aplikacioni.main.mat_memorien',side_effect=RuntimeError('provë memorieje')):
+            self.app.nis()
+            deadline=time.monotonic()+10
+            while self.app.ne_pune and time.monotonic()<deadline:
+                self.root.update();time.sleep(.01)
+        self.assertEqual(len(self.app.rezultatet),2)
+        self.assertTrue(all('gabimi' in m for m in self.app.memoriet))
+        self.assertIn('provë memorieje',self.app.teksti.get('1.0','end'))
+        x,y,z=self.app.boshti.lines[0].get_data_3d()
+        self.assertEqual(list(zip(x,y,z)),self.app.rezultatet[0].pikat)
+        before=self.app.zoom;self.app.zmadho(1.15)
+        self.assertGreater(self.app.zoom,before)

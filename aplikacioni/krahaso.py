@@ -14,7 +14,13 @@ def krahaso(s, folder, pesha=1, buxheti=3000, sekonda=1, beam=20, seed=42, memor
     folder.mkdir(parents=True,exist_ok=False)
     results=[simulated_annealing(s,pesha,buxheti,sekonda,seed),
              beam_search(s,pesha,buxheti,sekonda,beam)]
-    memories=[mat_memorien(k,s,pesha,buxheti,sekonda,beam,seed) for k in ('SA','Beam')] if memoria else [None,None]
+    memories=[]
+    for k in ('SA','Beam'):
+        try:
+            m=mat_memorien(k,s,pesha,buxheti,sekonda,beam,seed) if memoria else None
+        except Exception as error:
+            m={'gabimi':str(error)}
+        memories.append(m)
     config={'pesha':pesha,'buxheti':buxheti,'koha_s':sekonda,'beam_width':beam,
             'seed_sa':seed,'matje_memorieje':memoria,'burimi':'sekuencë e dhënë nga përdoruesi'}
     eksporto_json(folder/'rezultatet.json',results,config,memories)

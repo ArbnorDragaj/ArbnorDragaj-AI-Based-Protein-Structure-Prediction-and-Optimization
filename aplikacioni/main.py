@@ -71,10 +71,6 @@ class Aplikacioni:
                       state='readonly' if key == 'gjatesia' else 'normal').pack(fill='x', pady=(3,8), ipady=1)
             self.fushat[key] = var
         self.fushat['sekuenca'].trace_add('write', self.ndrysho_sekuencen)
-        self.importo_buton = ttk.Button(majtas, text='Importo CSV / FASTA', command=self.importo)
-        self.importo_buton.pack(fill='x', pady=4)
-        self.eksporto_buton = ttk.Button(majtas, text='Eksporto rezultatet', command=self.eksporto, state='disabled')
-        self.eksporto_buton.pack(fill='x', pady=4)
         self.buton = ttk.Button(majtas, text='Ekzekuto dhe krahaso', command=self.nis, style='Kryesor.TButton')
         self.buton.pack(fill='x', pady=(8, 6))
         self.ndalo_buton = ttk.Button(majtas,text='Ndalo',command=self.ndalo,state='disabled')
@@ -169,8 +165,6 @@ class Aplikacioni:
         self.sinjali_ndalimit.clear()
         self.ne_pune = True
         self.ndalo_buton.config(state='normal')
-        self.eksporto_buton.config(state='disabled')
-        self.importo_buton.config(state='disabled')
         self.buton.config(state='disabled')
         self.statusi.set('Duke llogaritur të dy algoritmet…')
         def puno():
@@ -183,6 +177,8 @@ class Aplikacioni:
                         m=mat_memorien(k,s,pesha,tentativa,koha,beam,ndalo=self.sinjali_ndalimit)
                     except InterruptedError:
                         m=None
+                    except Exception as error:
+                        m={'gabimi':str(error)}
                     memoriet.append(m)
                 self.radha.put((None, [sa,bs], memoriet))
             except Exception as error:
@@ -206,6 +202,7 @@ class Aplikacioni:
             self.root.after(50,self._mbyll_kur_gati)
             return
         self.root.after_cancel(self.poll_id)
+        self.root.update_idletasks()
         self.root.destroy()
 
     def kontrollo(self):
@@ -214,9 +211,7 @@ class Aplikacioni:
             self.ne_pune = False
             self.ndalo_buton.config(state='disabled')
             self.buton.config(state='normal')
-            self.importo_buton.config(state='normal')
             if gabim:
-                self.eksporto_buton.config(state='normal' if self.rezultatet else 'disabled')
                 self.statusi.set('Gabim gjatë ekzekutimit.')
                 if not self.mbyllje:
                     messagebox.showerror('Gabim', gabim, parent=self.root)
@@ -224,7 +219,6 @@ class Aplikacioni:
                 self.rezultatet = rezultatet
                 self.konfigurimi = {**self.config_ne_pune,'ndaluar':self.sinjali_ndalimit.is_set()}
                 self.memoriet = memoriet
-                self.eksporto_buton.config(state='normal')
                 self.historia_buton.config(state='normal')
                 self.statusi.set('U ndalua. Rezultatet janë të pjesshme.' if self.sinjali_ndalimit.is_set()
                                 else 'Përfundoi. Zgjidh algoritmin për të parë strukturën.')
@@ -232,8 +226,9 @@ class Aplikacioni:
                 self.teksti.delete('1.0', 'end')
                 for r,m in zip(rezultatet, memoriet):
                     perqindja = 100*r.hequr/r.valide if r.valide else 0
-                    memoria = f'{m["bajte"]/1024:.1f} KiB' if m is not None else 'e pamatur (ndalim)'
-                    kandidatet_memories = m['kandidate'] if m is not None else 'të pamatur'
+                    memoria = (f'{m["bajte"]/1024:.1f} KiB' if m and 'bajte' in m
+                               else 'e pamatur: '+m['gabimi'] if m else 'e pamatur (ndalim)')
+                    kandidatet_memories = m.get('kandidate','të pamatur') if m else 'të pamatur'
                     self.teksti.insert('end', f'{r.algoritmi}: E={r.energjia:g} | koha={r.koha:.4f}s | memoria={memoria}\n')
                     self.teksti.insert('end', f'  Kontakte H–H jo radhazi: {kontaktet(r.sekuenca, r.pikat)}\n')
                     self.teksti.insert('end', f'  Vlerësime plotësimi: {r.plotesime_te_vleresuara}; kandidatë + plotësime: {r.gjeneruar+r.plotesime_te_vleresuara}\n')

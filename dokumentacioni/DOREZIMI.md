@@ -30,10 +30,10 @@ Hibridi dhe kufizimet strukturore shtesë janë opsionale në kërkesat origjina
 3. Nis `python main.py` dhe provo parametrat fillestarë.
 4. Rrotullo proteinën dhe përdor rrotën e mausit për zoom. Zgjidh strukturën SA ose Beam.
 5. Lexo rezultatet dhe hap konvergjencën e rezultatit. Grafikët e eksperimenteve janë seri më vete.
-6. Importo njërin nga skedarët `shembuj/sekuenca.*` dhe eksporto rezultatin si JSON/CSV.
+6. Për eksport/import përdor CLI sipas README-së. Këta dy butona nuk shfaqen në GUI.
 7. Provo **Ndalo** me buxhet të madh. Rezultati duhet të mbetet valid dhe të shënohet i pjesshëm.
 
-Shembujt e terminalit dhe dataset-it janë në README. Eksperimentet rigjenerohen me `python -m eksperimente.eksperimente`; kjo mbishkruan artefaktet eksperimentale, ndërsa kontrolli i dorëzimit vetëm i lexon.
+Shembujt e terminalit dhe dataset-it janë në README. Eksperimentet rigjenerohen me `python -m eksperimente.eksperimente`; me `--dalja dosje_e_re` nuk mbishkruan artefaktet ekzistuese, ndërsa kontrolli i dorëzimit vetëm i lexon.
 
 ## Çfarë tregojnë rezultatet
 
@@ -46,8 +46,10 @@ Memoria është peak i alokimeve Python në proces të veçantë, jo RSS. Numër
 - Modeli HP në rrjetë nuk është parashikim biologjik atomik dhe nuk provon strukturën reale.
 - SA/Beam nuk garantojnë optimum global në rastin e përgjithshëm.
 - Koha dhe ndalimi kontrollohen midis hapave; një operacion në vazhdim mund ta vonojë ndalimin.
-- Matja e memories mund të ndryshojë numrin e kandidatëve për shkak të ngadalësimit dhe kufirit kohor.
+- Seria përfundimtare me buxhet fiks kontrollon përputhjen e numrit të kandidatëve dhe energjisë së memories. Në ekzekutime të tjera me afat shumë të shkurtër këto mund të ndryshojnë.
 - Dataset-et reale kërkojnë skedar lokal, burim të dokumentuar dhe përputhje të formatit; nuk janë shkarkuar automatikisht.
 - Testet e kaluara nuk garantojnë mungesë absolute gabimesh ose një vlerësim të caktuar akademik.
 
 Pas këtij versioni, puna e mëtejshme mund të fokusohet në përmirësime të heuristikave, dataset-e reale dhe optimizim performance pa ndryshuar pretendimet e këtij dorëzimi.
+
+Përmbledhja e testimit dhe korrigjimeve të dorëzimit gjendet te [KONTROLLI_DOREZIMIT.md](KONTROLLI_DOREZIMIT.md).

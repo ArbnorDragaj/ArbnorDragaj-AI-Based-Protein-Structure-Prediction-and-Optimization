@@ -1,4 +1,6 @@
 {
+  "versioni": 2,
+  "statusi": "përfunduar",
   "python": "3.14.4",
   "platforma": "Windows-11-10.0.26200-SP0",
   "gjatesite": [
@@ -9,6 +11,11 @@
     60,
     100
   ],
+  "familjet": {
+    "hidrofobike": "AVILMFWYC",
+    "përzier": "ACDEFGHIKLMNPQRSTVWY",
+    "polare": "DEGHKNPQRST"
+  },
   "seeds": [
     1,
     2,
@@ -17,8 +24,55 @@
     5
   ],
   "kandidate": 3000,
-  "sekonda": 1.0,
+  "sekonda": 30.0,
   "beam_width": 20,
-  "matja_memories": "tracemalloc, proces i veçantë, i njëjti seed",
-  "konvergjenca": "pas ndalimit mbahet energjia finale; boshti është kandidatët, jo koha"
+  "koha_utc": "2026-12-06T12:41:03.669796+00:00",
+  "source_sha256": {
+    "aplikacioni/__init__.py": "0e7da1311bac3bd18abebfef79b1e206f84bddc62b65e9a795e26b1e3a3109e3",
+    "aplikacioni/eksportimi.py": "a74df9178701d8ca9967c7c4b5675b84e09a3b4591c6dc46cdea94e8839fc11c",
+    "aplikacioni/grafiket.py": "981d695712b53fdab074c5415f3a92c798669b2b64729accf8bd76df4d6d5dff",
+    "aplikacioni/importimi.py": "3402b418d14fecc574d3ad2f867480c10873a9268806503cb5bdaaa99d7e61e1",
+    "aplikacioni/krahaso.py": "d1b8ae0e2a53acb761e87ed1cd43fcfc6cc8733367e7b38582718635bbee7710",
+    "aplikacioni/main.py": "7f9b84ce518190b2f626ff9ce199e37222e981578975b301110c99d1879cde7a",
+    "aplikacioni/matja.py": "521fca4086e270591013b6d7827b8005dd977b228dc4c274e238dab9cda4d873",
+    "aplikacioni/proteina.py": "4cc1d06d30ffd75e27de7f859b19421b749ca9de76a188061a676e4f7cdfad6d",
+    "aplikacioni/te_dhenat.py": "d5f982dc24a2c45817edabba69f705e0398eb21295a011e311782c30768a2f75",
+    "eksperimente/__init__.py": "0e540a8a68d055449836b333a03d1e3d6b1946437eec6eb6b32953af294b4db6",
+    "eksperimente/dataset.py": "50c3da68519758be4710cf8deb81092b0d0492dbfa93fd2ebafda0a08d8664a7",
+    "eksperimente/eksperimente.py": "a29042f56531a44fc893ec78ee9b91209414217dc8fb640ab2397f34486f5901",
+    "eksperimente/integriteti.py": "23f08beccf03e2ad6b42ed06f595cf93d35c414f1585b4f9c3da0f3a49cd7711",
+    "eksperimente/referenca.py": "67c8e6418af6c18f491c8863277f4f3eb08871acd4fd4b7d6e7aaaa4d8f8529d",
+    "eksperimente/verifiko_rezultatet.py": "b6d9b95c497967f6d06c2b7cd49449632c0ad7ac4c5d258f00e045439520e61d",
+    "kontrollo.py": "0f21a90c645e2c90d8432cd7dbe945a3af3d06162f65dfbe9a928275de632d4a",
+    "main.py": "aa8c21d9582130edd24b6695071469e4ce3f8801d473a28583d66962a7567dc0",
+    "testet/__init__.py": "91c6079826e09fe97d20999d835074054a41fd83057e8a26951074cd9a5149f8",
+    "testet/test_cli.py": "accb3598c99c1a946f53453675fd04d64d94aef97b7a52736b0038ca17f95d24",
+    "testet/test_dataset.py": "174482cd9e77925c62836bb6d1ead05f2fbab6ec4c2af884ffef0658919f7fee",
+    "testet/test_dorezimi.py": "b5111418bb2bd0255d48df3ae2139d2ae5d17a11a9770a04dc9a52072feb028b",
+    "testet/test_eksportimi.py": "234e0ad211805630475f5f775341af550f6b39a393c699a215511f777a30ea56",
+    "testet/test_gui.py": "609e114324c0d87fdb7015372db5ab6a00f95e5773a4ff728d572c9299f956c5",
+    "testet/test_matja.py": "0e893e8abddd5c94bbcfeac06754a569d417a4f9aecffe515e4e97f4629ce44c",
+    "testet/test_proteina.py": "0e25132fc0fff23ae9f94bc7f6135c85e2bd45b508392788491981658ce7bf42",
+    "testet/test_saktesia.py": "87e47b560ab013b401a2c11fd1d71b6b0a7ab88e0cfee3008c5de70052e6fd8a",
+    "testet/test_te_dhenat.py": "c6a72b21b06e6d69074787c4f157bcac38f3a97ce198bc3124ac5aca647edd34"
+  },
+  "protokolli": "buxhet propozimesh i fiksuar; afat sigurie 30 s",
+  "matja_memories": "peak Python me tracemalloc; proces veçmas; kontrollohen kandidatët dhe energjia",
+  "konvergjenca": "energji sipas propozimeve; pas ndalimit mbahet energjia finale",
+  "artifact_sha256": {
+    "beam_width.csv": "3c8bdddec1759366aa19f7163108941bcb8f200c7b9fa6107bdc72f1c06bd9a8",
+    "beam_width.png": "1df18dc3c8c0d01dbf2884d138e33ecf98f573e0011cc09d366a2d43c28b245d",
+    "energjia.png": "ccca0c22566f62dc6613f8938318ec65289dcb9a364d2fa9a9b1620e450ff8b2",
+    "historite.json": "7a702e3279dfd1341bac623f454b2f3fe16dc6c7564cba190df2ae1c60de41aa",
+    "kandidate.png": "3edba3ca590ae37440547523b327c1a0110aeb119eef585604abfc001564c50e",
+    "koha_s.png": "9e6be86f3aa1ece1798f78cbe0fb6284ecd37aa0a894999eb2399fe968b2581f",
+    "konvergjenca.png": "95ee99f565d44e9682c96d93cb634e7ad36cebad2e42d7f43938e2eca18c59ab",
+    "memoria_kib.png": "f9b83e8fcbca4e8dc1dbdbf3ea6548f590b4c00d906421f0cd3c4426ae9c9d7f",
+    "permbledhja.csv": "ee6ccf08af1cf49c74430b0604d6be0831e06598a06c3c32feeaf950979973ad",
+    "pruning_global.png": "aa08dbfd5895c5007c1d414e53078f2875f1263c45ae1509fdeee679af386a7d",
+    "pruning_lokal_perqind.png": "2448499e964897a4d4548fa757006289026fbf8ecb146d40c1744cdf9d8e2df2",
+    "referenca_ekzakte.csv": "f194db19fa63bd065352b972fde5fb352d1edd895d476c2c4ae4e06dbe8f63e0",
+    "referenca_ekzakte.png": "9ab49588e3b8ea05b061e83d72276ecb36e5813e611d4cb138af44c22cbaf2d3",
+    "rezultatet.csv": "82e118fd8bf4c5629102a66c4b3dd20791e41419b186b54bdf24e03e0297d30c"
+  }
 }

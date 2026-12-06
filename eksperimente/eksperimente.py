@@ -6,6 +6,8 @@ import tempfile
 import time
 import json
 import platform
+from datetime import datetime, timezone
+from eksperimente.integriteti import gjurma, burimet
 from pathlib import Path
 from statistics import mean, stdev
 import matplotlib
@@ -18,7 +20,7 @@ from eksperimente.referenca import krijo_referencat
 GJATESITE = (6, 10, 18, 30, 60, 100)
 FAMILJET = {'hidrofobike':'AVILMFWYC', 'përzier':'ACDEFGHIKLMNPQRSTVWY', 'polare':'DEGHKNPQRST'}
 SEEDS = (1, 2, 3, 4, 5)
-BUXHETI, SEKONDA, GJERESIA = 3000, 1.0, 20
+BUXHETI, SEKONDA, GJERESIA = 3000, 30.0, 20
 
 
 def ruaj_csv(path, rows):
@@ -58,28 +60,29 @@ def ruaj_figuren(fig, path):
         plt.close(fig)
 
 
-def grafiket(folder, rows, histories, references, widths):
+def grafiket(folder, rows, histories, references, widths, config):
+    gjatesite=config['gjatesite']; familjet=config['familjet']; buxheti=config['kandidate']
     metrics = [('energjia','Energjia'),('koha_s','Koha (s)'),
                ('memoria_kib','Peak Python (KiB)'),('kandidate','Kandidatët'),
                ('pruning_lokal_perqind','Hequr / validë të gjeneruar (%)')]
     for metric, title in metrics:
         fig, axes = plt.subplots(1,3,figsize=(13,4),sharex=True)
-        for ax, family in zip(axes,FAMILJET):
+        for ax, family in zip(axes,familjet):
             for algo in ('SA','Beam'):
                 if metric == 'pruning_lokal_perqind' and algo == 'SA':
                     continue
                 groups = [[r[metric] for r in rows if r['familja']==family and
-                           r['gjatesia']==n and r['algoritmi']==algo] for n in GJATESITE]
-                ax.errorbar(GJATESITE,[mean(g) for g in groups],
+                           r['gjatesia']==n and r['algoritmi']==algo] for n in gjatesite]
+                ax.errorbar(gjatesite,[mean(g) for g in groups],
                             yerr=[stdev(g) for g in groups],marker='o',capsize=3,label=algo)
             ax.set_title(family); ax.set_xlabel('Gjatësia'); ax.grid(alpha=.25)
         axes[0].set_ylabel(title); axes[-1].legend(); fig.tight_layout()
         ruaj_figuren(fig, folder/(metric+'.png'))
 
-    fig, axes = plt.subplots(3,len(GJATESITE),figsize=(18,9),squeeze=False)
-    checkpoints = list(range(0,BUXHETI+1,100))
-    for i, family in enumerate(FAMILJET):
-        for j,n in enumerate(GJATESITE):
+    fig, axes = plt.subplots(3,len(gjatesite),figsize=(18,9),squeeze=False)
+    checkpoints = list(range(0,buxheti+1,100))
+    for i, family in enumerate(familjet):
+        for j,n in enumerate(gjatesite):
             ax=axes[i,j]
             for algo in ('SA','Beam'):
                 runs=[h['historia'] for h in histories if h['familja']==family and
@@ -95,7 +98,7 @@ def grafiket(folder, rows, histories, references, widths):
     ruaj_figuren(fig, folder/'konvergjenca.png')
 
     fig,axes=plt.subplots(1,3,figsize=(13,4))
-    for ax,family in zip(axes,FAMILJET):
+    for ax,family in zip(axes,familjet):
         for algo in ('Simulated Annealing','Beam Search'):
             points=[r for r in references if r['familja']==family and r['algoritmi']==algo]
             ax.plot([r['gjatesia'] for r in points],[r['hendeku'] for r in points],marker='o',label=algo)
@@ -104,7 +107,7 @@ def grafiket(folder, rows, histories, references, widths):
     fig.tight_layout(); ruaj_figuren(fig, folder/'referenca_ekzakte.png')
 
     fig,ax=plt.subplots()
-    for family in FAMILJET:
+    for family in familjet:
         points=[r for r in references if r['familja']==family and r['algoritmi']=='Beam Search']
         ax.plot([r['gjatesia'] for r in points],[r['pruning_global_perqind'] for r in points],marker='o',label=family)
     ax.set(xlabel='Gjatësia',ylabel='Struktura të hequra nga zgjerimi (%)',title='Pruning global ekzakt; lidhja e parë në +x')
@@ -121,9 +124,17 @@ def grafiket(folder, rows, histories, references, widths):
     fig.tight_layout(); ruaj_figuren(fig, folder/'beam_width.png')
 
 
-def main():
-    folder=Path(__file__).resolve().parents[1]/'rezultate'
+def krijo_serine(folder):
     folder.mkdir(exist_ok=True)
+    metadata={'versioni':2,'statusi':'duke punuar','python':platform.python_version(),
+              'platforma':platform.platform(),'gjatesite':GJATESITE,'familjet':FAMILJET,
+              'seeds':SEEDS,'kandidate':BUXHETI,'sekonda':SEKONDA,'beam_width':GJERESIA,
+              'koha_utc':datetime.now(timezone.utc).isoformat(),
+              'source_sha256':burimet(Path(__file__).resolve().parents[1]),
+              'protokolli':'buxhet propozimesh i fiksuar; afat sigurie 30 s',
+              'matja_memories':'peak Python me tracemalloc; proces veçmas; kontrollohen kandidatët dhe energjia',
+              'konvergjenca':'energji sipas propozimeve; pas ndalimit mbahet energjia finale'}
+    (folder/'konfigurimi.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
     rows, histories = [], []
     for family, model in FAMILJET.items():
         for n in GJATESITE:
@@ -135,6 +146,8 @@ def main():
                        else beam_search(s,1,BUXHETI,SEKONDA,GJERESIA))
                     verifiko(s,r)
                     memory=mat_memorien(algo,s,1,BUXHETI,SEKONDA,GJERESIA,seed)
+                    if memory['kandidate']!=r.gjeneruar or memory['energjia']!=r.energjia:
+                        raise RuntimeError('Afati nuk mjaftoi për matje memorieje të krahasueshme.')
                     rows.append({'familja':family,'gjatesia':n,'sekuenca':s,'algoritmi':algo,
                         'perseritja':repeat,'seed':seed if algo=='SA' else '',
                         'energjia':r.energjia,'koha_s':r.koha,'kandidate':r.gjeneruar,
@@ -145,7 +158,7 @@ def main():
                         'memoria_kib':memory['bajte']/1024,'memoria_kandidate':memory['kandidate'],
                         'memoria_energjia':memory['energjia'],
                         'tentativa_me_e_mire':r.tentativa_me_e_mire,'koha_me_e_mire_s':r.koha_me_e_mire,
-                        'rezerve':r.rezerve,'arsyeja':r.arsyeja})
+                        'thellesia_maksimale':r.thellesia_maksimale,'rezerve':r.rezerve,'arsyeja':r.arsyeja})
                     histories.append({'familja':family,'gjatesia':n,'algoritmi':algo,'perseritja':repeat,
                                       'historia':r.historia,'koordinatat':r.pikat})
     ruaj_csv(folder/'rezultatet.csv',rows)
@@ -172,13 +185,13 @@ def main():
                 r=beam_search(s,1,BUXHETI,SEKONDA,width)
                 verifiko(s,r)
                 widths.append({'gjatesia':n,'beam_width':width,'perseritja':repeat,
-                               'energjia':r.energjia,'koha_s':r.koha,'kandidate':r.gjeneruar,'rezerve':r.rezerve})
+                               'energjia':r.energjia,'koha_s':r.koha,'kandidate':r.gjeneruar,'rezerve':r.rezerve,
+                               'valide':r.valide,'invalide':r.invalide,'thellesia_maksimale':r.thellesia_maksimale,
+                               'koordinatat':json.dumps(r.pikat),'historia':json.dumps(r.historia)})
     ruaj_csv(folder/'beam_width.csv',widths)
-    grafiket(folder,rows,histories,references,widths)
-    metadata={'python':platform.python_version(),'platforma':platform.platform(),
-              'gjatesite':GJATESITE,'seeds':SEEDS,'kandidate':BUXHETI,'sekonda':SEKONDA,
-              'beam_width':GJERESIA,'matja_memories':'tracemalloc, proces i veçantë, i njëjti seed',
-              'konvergjenca':'pas ndalimit mbahet energjia finale; boshti është kandidatët, jo koha'}
+    grafiket(folder,rows,histories,references,widths,metadata)
+    metadata['statusi']='përfunduar'
+    metadata['artifact_sha256']={p.name:gjurma(p) for p in folder.iterdir() if p.name!='konfigurimi.json'}
     (folder/'konfigurimi.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'U ruajtën {len(rows)} matje, {len(references)} referenca dhe {len(widths)} prova Beam width.',flush=True)
 
@@ -196,15 +209,32 @@ def rigjenero_grafiket(folder):
     references=lexo('referenca_ekzakte.csv',('gjatesia','hendeku','pruning_global_perqind'))
     widths=lexo('beam_width.csv',('gjatesia','beam_width','energjia','koha_s'))
     histories=json.loads((folder/'historite.json').read_text(encoding='utf-8'))
-    grafiket(folder,rows,histories,references,widths)
+    config=json.loads((folder/'konfigurimi.json').read_text(encoding='utf-8'))
+    grafiket(folder,rows,histories,references,widths,config)
+    config['artifact_sha256']={p.name:gjurma(p) for p in folder.iterdir() if p.name!='konfigurimi.json'}
+    (folder/'konfigurimi.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+
+
+def main(destination=None):
+    target=Path(destination or Path(__file__).resolve().parents[1]/'rezultate').resolve()
+    if target.exists():
+        raise FileExistsError('Dosja ekziston. Përdor --dalja me një dosje të re.')
+    target.parent.mkdir(parents=True,exist_ok=True)
+    staging=Path(tempfile.mkdtemp(prefix=target.name+'_ne_pune_',dir=target.parent))
+    krijo_serine(staging)
+    from eksperimente.verifiko_rezultatet import kontrollo
+    kontrollo(staging)
+    os.replace(staging,target)
+    return target
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vetem-grafiket', action='store_true', help='Vizato përsëri nga matjet e ruajtura.')
+    parser.add_argument('--dalja',type=Path,help='Dosje e re për seri; ose seria për --vetem-grafiket.')
     args=parser.parse_args()
     if args.vetem_grafiket:
-        rigjenero_grafiket(Path(__file__).resolve().parents[1]/'rezultate')
+        rigjenero_grafiket(args.dalja or Path(__file__).resolve().parents[1]/'rezultate')
         print('Grafikët u rigjeneruan pa përsëritur matjet.')
     else:
-        main()
+        main(args.dalja)

@@ -52,14 +52,19 @@ def ekzekuto_dataset(path, output, burimi, numri=10, kolona=None,
             for algo,seed in [('SA',seed) for seed in seeds]+[('Beam',None)]:
                 r=(simulated_annealing(s,pesha,buxheti,sekonda,seed) if algo=='SA'
                    else beam_search(s,pesha,buxheti,sekonda,beam))
-                m=mat_memorien(algo,s,pesha,buxheti,sekonda,beam,seed if seed is not None else 42)
+                try:
+                    m=mat_memorien(algo,s,pesha,buxheti,sekonda,beam,seed if seed is not None else 42)
+                except Exception as error:
+                    m={'gabimi':str(error)}
                 results.append(r);memories.append(m)
                 rows.append({'id':record['id'],'gjatesia':len(s),'algoritmi':algo,'seed':seed,
                              'energjia':r.energjia,'koha_s':r.koha,'kandidate':r.gjeneruar,
                              'plotesime':r.plotesime_te_vleresuara,'valide':r.valide,'invalide':r.invalide,
-                             'memoria_kib':m['bajte']/1024,'memoria_kandidate':m['kandidate'],
-                             'memoria_energjia':m['energjia'],'rezerve':r.rezerve,'arsyeja':r.arsyeja})
-            config={**metadata,'id':record['id']}
+                             'memoria_kib':m['bajte']/1024 if 'bajte' in m else None,
+                             'memoria_kandidate':m.get('kandidate'),'memoria_gabimi':m.get('gabimi'),
+                             'memoria_energjia':m.get('energjia'),'rezerve':r.rezerve,'arsyeja':r.arsyeja})
+            config={**metadata,'id':record['id'],'statusi':'përfunduar',
+                    'matje_te_perfunduara':len(results),'manifesti':'burimi.json'}
             eksporto_json(folder/f'{index:04d}.json',results,config,memories)
             buffer=io.StringIO(newline='')
             writer=csv.DictWriter(buffer,fieldnames=list(rows[0]))

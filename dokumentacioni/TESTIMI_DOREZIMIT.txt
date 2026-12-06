@@ -1,0 +1,73 @@
+Sintaksa e skedarëve Python është në rregull.
+test_cli_nuk_importon_biblioteka_grafike (testet.test_cli.TestCli.test_cli_nuk_importon_biblioteka_grafike) ... ok
+test_cli_ruan_rezultatin_pa_gui (testet.test_cli.TestCli.test_cli_ruan_rezultatin_pa_gui) ... ok
+1/1: shembull sintetik, n=4
+test_dataset_ruan_burimin_dhe_strukturat (testet.test_dataset.TestDataset.test_dataset_ruan_burimin_dhe_strukturat) ... ok
+test_cli_ruan_rezultatet_kur_memoria_deshton (testet.test_dorezimi.TestRobustesise.test_cli_ruan_rezultatet_kur_memoria_deshton) ... ok
+test_csv_error_raportohet_si_input_i_pavlefshem (testet.test_dorezimi.TestRobustesise.test_csv_error_raportohet_si_input_i_pavlefshem) ... ok
+test_hash_i_tekstit_eshte_i_njejte_me_lf_dhe_crlf (testet.test_dorezimi.TestRobustesise.test_hash_i_tekstit_eshte_i_njejte_me_lf_dhe_crlf) ... ok
+test_matja_e_memories_riprodhon_punen_me_buxhet_fiks (testet.test_dorezimi.TestRobustesise.test_matja_e_memories_riprodhon_punen_me_buxhet_fiks) ... ok
+test_sekuenca_e_gjate_kalon_permes_stdin (testet.test_dorezimi.TestRobustesise.test_sekuenca_e_gjate_kalon_permes_stdin) ... ok
+test_worker_i_memories_duhet_te_ktheje_skemë_valide (testet.test_dorezimi.TestRobustesise.test_worker_i_memories_duhet_te_ktheje_skemë_valide) ... ok
+test_refuzon_matje_memorieje_me_pune_tjeter (testet.test_dorezimi.TestVerifikuesit.test_refuzon_matje_memorieje_me_pune_tjeter) ... ok
+test_refuzon_perseritjen_e_dyfishuar (testet.test_dorezimi.TestVerifikuesit.test_refuzon_perseritjen_e_dyfishuar) ... ok
+test_refuzon_png_te_demtuar_edhe_me_hash_te_ri (testet.test_dorezimi.TestVerifikuesit.test_refuzon_png_te_demtuar_edhe_me_hash_te_ri) ... ok
+test_refuzon_pruning_global_te_gabuar (testet.test_dorezimi.TestVerifikuesit.test_refuzon_pruning_global_te_gabuar) ... ok
+test_refuzon_statistika_te_gabuara (testet.test_dorezimi.TestVerifikuesit.test_refuzon_statistika_te_gabuara) ... ok
+test_refuzon_width_me_energji_pa_kuptim (testet.test_dorezimi.TestVerifikuesit.test_refuzon_width_me_energji_pa_kuptim) ... ok
+test_json_ruan_konfigurimin_dhe_energjine (testet.test_eksportimi.TestEksportimi.test_json_ruan_konfigurimin_dhe_energjine) ... ok
+test_koordinatat_ruhen_pa_ndryshim (testet.test_eksportimi.TestEksportimi.test_koordinatat_ruhen_pa_ndryshim) ... ok
+test_struktura_invalide_nuk_mbivendos_skedarin (testet.test_eksportimi.TestEksportimi.test_struktura_invalide_nuk_mbivendos_skedarin) ... ok
+test_butonat_e_hequr_nuk_shfaqen (testet.test_gui.TestGui.test_butonat_e_hequr_nuk_shfaqen) ... ok
+test_eksporti_perdor_parametrat_e_ekzekutimit (testet.test_gui.TestGui.test_eksporti_perdor_parametrat_e_ekzekutimit) ... ok
+test_importi_dhe_ndryshimi_manual_i_burimit (testet.test_gui.TestGui.test_importi_dhe_ndryshimi_manual_i_burimit) ... ok
+test_importi_i_pavlefshem_ruan_sekuencen (testet.test_gui.TestGui.test_importi_i_pavlefshem_ruan_sekuencen) ... ok
+test_mbyllja_pret_ndalimin_e_punes (testet.test_gui.TestGui.test_mbyllja_pret_ndalimin_e_punes) ... ok
+test_memoria_e_deshtuar_ruan_rezultatet_dhe_pamjen (testet.test_gui.TestGui.test_memoria_e_deshtuar_ruan_rezultatet_dhe_pamjen) ... ok
+test_ndalo_ruan_rezultatet_e_pjesshme (testet.test_gui.TestGui.test_ndalo_ruan_rezultatet_e_pjesshme) ... ok
+test_matja_nuk_nis_pas_ndalimit (testet.test_matja.TestMatja.test_matja_nuk_nis_pas_ndalimit) ... ok
+test_ndalimi_mbyll_procesin_e_matjes (testet.test_matja.TestMatja.test_ndalimi_mbyll_procesin_e_matjes) ... ok
+test_algoritmet (testet.test_proteina.TestProteina.test_algoritmet) ... ok
+test_algoritmet_pranojne_shkronja_te_vogla (testet.test_proteina.TestProteina.test_algoritmet_pranojne_shkronja_te_vogla) ... ok
+test_beam_determinist_me_buxhet_te_plote (testet.test_proteina.TestProteina.test_beam_determinist_me_buxhet_te_plote) ... ok
+test_beam_katrori (testet.test_proteina.TestProteina.test_beam_katrori) ... ok
+test_beam_rezerva_dhe_buxheti (testet.test_proteina.TestProteina.test_beam_rezerva_dhe_buxheti) ... ok
+test_energjia (testet.test_proteina.TestProteina.test_energjia) ... ok
+test_energjia_refuzon_strukture_te_pavlefshme (testet.test_proteina.TestProteina.test_energjia_refuzon_strukture_te_pavlefshme) ... ok
+test_koha_e_rezultatit_me_te_mire (testet.test_proteina.TestProteina.test_koha_e_rezultatit_me_te_mire) ... ok
+test_kontakti_numerohet_vetem_nje_here (testet.test_proteina.TestProteina.test_kontakti_numerohet_vetem_nje_here) ... ok
+test_koordinatat_e_pavlefshme (testet.test_proteina.TestProteina.test_koordinatat_e_pavlefshme) ... ok
+test_parametrat_e_pavlefshem (testet.test_proteina.TestProteina.test_parametrat_e_pavlefshem) ... ok
+test_peshat_pozitive_ruajne_vlefshmerine (testet.test_proteina.TestProteina.test_peshat_pozitive_ruajne_vlefshmerine) ... ok
+test_rrotullimi (testet.test_proteina.TestProteina.test_rrotullimi) ... ok
+test_seed (testet.test_proteina.TestProteina.test_seed) ... ok
+test_sekuenca (testet.test_proteina.TestProteina.test_sekuenca) ... ok
+test_vlefshmeria (testet.test_proteina.TestProteina.test_vlefshmeria) ... ok
+test_algoritmet_historia_dhe_buxheti (testet.test_saktesia.TestSaktesia.test_algoritmet_historia_dhe_buxheti) ... ok
+test_beam_pa_heqje_gjen_optimumin (testet.test_saktesia.TestSaktesia.test_beam_pa_heqje_gjen_optimumin) ... ok
+test_energjia_kunder_oracle (testet.test_saktesia.TestSaktesia.test_energjia_kunder_oracle) ... ok
+test_gabimi_i_procesit_te_memories_shpjegohet (testet.test_saktesia.TestSaktesia.test_gabimi_i_procesit_te_memories_shpjegohet) ... ok
+test_matja_e_memories_ruan_seed (testet.test_saktesia.TestSaktesia.test_matja_e_memories_ruan_seed) ... ok
+test_ndalimi_gjate_kerkimit_ruan_historine (testet.test_saktesia.TestSaktesia.test_ndalimi_gjate_kerkimit_ruan_historine) ... ok
+test_ndalimi_ruan_strukturen_valide (testet.test_saktesia.TestSaktesia.test_ndalimi_ruan_strukturen_valide) ... ok
+test_numri_i_strukturave (testet.test_saktesia.TestSaktesia.test_numri_i_strukturave) ... ok
+test_overflow_dhe_inputet_numerike (testet.test_saktesia.TestSaktesia.test_overflow_dhe_inputet_numerike) ... ok
+test_plotesimet_raportohen_vecmas (testet.test_saktesia.TestSaktesia.test_plotesimet_raportohen_vecmas) ... ok
+test_plotesimi_nuk_prish_prefiksin (testet.test_saktesia.TestSaktesia.test_plotesimi_nuk_prish_prefiksin) ... ok
+test_pruning_global_partition (testet.test_saktesia.TestSaktesia.test_pruning_global_partition) ... ok
+test_csv_kolonat_dhe_identifikuesit (testet.test_te_dhenat.TestTeDhenat.test_csv_kolonat_dhe_identifikuesit) ... ok
+test_csv_refuzon_gabimet (testet.test_te_dhenat.TestTeDhenat.test_csv_refuzon_gabimet) ... ok
+test_fasta_me_shume_rreshta (testet.test_te_dhenat.TestTeDhenat.test_fasta_me_shume_rreshta) ... ok
+test_fasta_refuzon_te_dhena_te_pasakta (testet.test_te_dhenat.TestTeDhenat.test_fasta_refuzon_te_dhena_te_pasakta) ... ok
+test_shembujt_e_repos_perputhen (testet.test_te_dhenat.TestTeDhenat.test_shembujt_e_repos_perputhen) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 9.369s
+
+OK
+Kaluan: 180 struktura, 36 përmbledhje, 18 referenca, 18 prova width, 9 PNG dhe hash-et.
+Kontrolli përfundoi me sukses. Eksperimentet nuk u riekzekutuan dhe të dhënat nuk u mbishkruan.
+----------------------------------------------------------------------
+Ran 6 tests in 5.706s
+
+OK
