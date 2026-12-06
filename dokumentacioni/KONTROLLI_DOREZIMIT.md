@@ -22,7 +22,7 @@ Nuk janë ndryshuar formula e energjisë, rrotullimet, kriteri i pranimit SA ose
 
 - Mjedis i ri lokal .venv, Python 3.14.4 dhe varësitë e requirements.txt. Versionet e sakta ruhen te requirements-lock.txt.
 - Kontrolli AST i sintaksës kaloi.
-- `python -B kontrollo.py`: **60 teste kaluan**, pa dështim/gabim dhe pa anashkalime; unittest përfundoi në 9.369 s në provën e regjistruar.
+- `python -B kontrollo.py`: **60 teste kaluan**, pa dështim/gabim dhe pa anashkalime; unittest përfundoi në 10.496 s në provën e regjistruar.
 - `python -B -O -m unittest -q testet.test_dorezimi.TestVerifikuesit`: gjashtë testet e verifikuesit kaluan edhe me optimizimin -O, ku assert nuk mbron validimin.
 - U verifikuan 180 struktura/energji, 36 përmbledhje, 18 referenca ekzakte, 18 prova gjerësie dhe nëntë PNG.
 - Testet mbulojnë inputet e pavlefshme, përplasjet, kontaktet, overflow, seed-et, buxhetet, ndalimin, eksportin, importuesit dhe mbylljen e GUI-së.
@@ -39,12 +39,12 @@ Rezultatet e n=100:
 
 | Familja | Algoritmi | E më e mirë | E mesatare | Koha mesatare (s) | Peak Python mesatar (KiB) | Plotësime rezervë / 5 |
 |---|---|---:|---:|---:|---:|---:|
-| hidrofobike | SA | -66 | -60.00 | 0.7780 | 61.5 | 0 |
-| hidrofobike | Beam | -30 | -30.00 | 0.1859 | 294.0 | 5 |
-| përzier | SA | -27 | -23.40 | 0.6553 | 62.1 | 0 |
-| përzier | Beam | -14 | -14.00 | 0.1594 | 312.4 | 5 |
-| polare | SA | 0 | 0.00 | 0.7657 | 55.9 | 0 |
-| polare | Beam | 0 | 0.00 | 0.1461 | 318.9 | 5 |
+| hidrofobike | SA | -66 | -60.00 | 0.8181 | 61.5 | 0 |
+| hidrofobike | Beam | -30 | -30.00 | 0.2337 | 294.0 | 5 |
+| përzier | SA | -27 | -23.40 | 0.7438 | 62.1 | 0 |
+| përzier | Beam | -14 | -14.00 | 0.1953 | 312.4 | 5 |
+| polare | SA | 0 | 0.00 | 1.0967 | 55.9 | 0 |
+| polare | Beam | 0 | 0.00 | 0.1999 | 318.9 | 5 |
 
 Grafikët janë në [rezultate](../rezultate/), tabelat dhe historitë janë evidenca numerike. Pasqyra e plotë metodologjike dhe kompleksiteti janë te [RAPORTI.md](RAPORTI.md).
 
@@ -81,3 +81,9 @@ Inputet, outputet, përmirësimi lokal, grafiku 3D dhe arsyetimi për kufizimet 
 - ZIP-i përmban kodin, testet, dokumentacionin, shembujt dhe rezultatet; nuk përmban .git, .venv ose cache.
 
 Vlerësimi përfundimtar: projekti plotëson detyrën në fushën e modelit HP të deklaruar dhe është i përshtatshëm për dorëzim akademik me kufizimet e mësipërme. Testet dhe referencat janë evidencë konkrete, jo garanci e mungesës absolute të çdo gabimi ose e një note të caktuar.
+
+## Pastrimi pas heqjes së butonave
+
+U hoqën vetëm metodat `importo()`/`eksporto()` të GUI-së, moduli `aplikacioni/importimi.py` dhe importet/gjendja që përdornin. Pamja, kontrollet e mbetura, vizatimi 3D, zoom-i, algoritmet dhe mjetet e terminalit nuk u ndryshuan. Krahasimi AST konfirmoi që ndërtimi vizual dhe metodat e pamjes/kontrollit mbetën të njëjta.
+
+Testet e vjetra të metodave GUI të hequra u zëvendësuan me kontrolle të gjatësisë automatike, refuzimit të inputit të pavlefshëm dhe ruajtjes së parametrave të ekzekutimit. Testet e eksportit CSV/JSON dhe leximit CSV/FASTA nga terminali ruhen. Seria eksperimentale u riekzekutua që manifesti të përputhet me kodin e pastruar.

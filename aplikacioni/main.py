@@ -3,16 +3,13 @@ import math
 import queue
 import threading
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
-from pathlib import Path
+from tkinter import ttk, messagebox
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from aplikacioni.proteina import HIDROFOBIKE, sekuenca_e_sakte, simulated_annealing, beam_search, valide, kontaktet
 from aplikacioni.matja import mat_memorien
 from aplikacioni.grafiket import hap_grafiket, hap_konvergjencen
-from aplikacioni.importimi import zgjidh_sekuencen
-from aplikacioni.eksportimi import eksporto_koordinatat, eksporto_json
 
 class Aplikacioni:
     def __init__(self, root):
@@ -38,7 +35,6 @@ class Aplikacioni:
         stili.configure('Nendarje.TLabel', background='#eef3f6', foreground='#193744', font=('Segoe UI', 11, 'bold'))
         self.radha = queue.Queue()
         self.rezultatet = []
-        self.burimi = None
         self.konfigurimi = None
         self.memoriet = None
         self.sinjali_ndalimit = threading.Event()
@@ -112,38 +108,7 @@ class Aplikacioni:
         self.poll_id = root.after(100, self.kontrollo)
 
     def ndrysho_sekuencen(self, *_):
-        self.burimi = None
         self.fushat['gjatesia'].set(str(len(self.fushat['sekuenca'].get().strip())))
-
-    def importo(self):
-        try:
-            record = zgjidh_sekuencen(self.root)
-        except (OSError, ValueError, UnicodeError) as error:
-            messagebox.showerror('Importimi dështoi', str(error), parent=self.root)
-            return
-        if record:
-            self.fushat['sekuenca'].set(record['sekuenca'])
-            self.burimi = record
-            self.statusi.set(f'Importuar: {record["id"]}. Shtyp Ekzekuto.')
-
-    def eksporto(self):
-        if not self.rezultatet or self.konfigurimi is None:
-            return
-        path = filedialog.asksaveasfilename(parent=self.root, title='Eksporto rezultatet',
-            defaultextension='.json', filetypes=[('Rezultatet dhe parametrat','*.json'),('Koordinatat','*.csv')])
-        if not path:
-            return
-        try:
-            if Path(path).suffix.lower() == '.csv':
-                eksporto_koordinatat(path,self.rezultatet)
-            elif Path(path).suffix.lower() == '.json':
-                eksporto_json(path,self.rezultatet,self.konfigurimi,self.memoriet)
-            else:
-                raise ValueError('Përdor prapashtesën .json ose .csv.')
-        except (OSError, ValueError) as error:
-            messagebox.showerror('Eksportimi dështoi',str(error),parent=self.root)
-        else:
-            self.statusi.set('Rezultatet u eksportuan.')
 
     def nis(self):
         if self.ne_pune or self.mbyllje:
@@ -161,7 +126,7 @@ class Aplikacioni:
         if self.fushat['sekuenca'].get() != s:
             self.fushat['sekuenca'].set(s)
         self.config_ne_pune = {'pesha':pesha,'koha_s':koha,'buxheti':tentativa,
-                              'beam_width':beam,'seed_sa':42,'burimi':self.burimi}
+                              'beam_width':beam,'seed_sa':42,'burimi':'sekuencë e dhënë manualisht'}
         self.sinjali_ndalimit.clear()
         self.ne_pune = True
         self.ndalo_buton.config(state='normal')

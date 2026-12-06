@@ -19,12 +19,12 @@ test_json_ruan_konfigurimin_dhe_energjine (testet.test_eksportimi.TestEksportimi
 test_koordinatat_ruhen_pa_ndryshim (testet.test_eksportimi.TestEksportimi.test_koordinatat_ruhen_pa_ndryshim) ... ok
 test_struktura_invalide_nuk_mbivendos_skedarin (testet.test_eksportimi.TestEksportimi.test_struktura_invalide_nuk_mbivendos_skedarin) ... ok
 test_butonat_e_hequr_nuk_shfaqen (testet.test_gui.TestGui.test_butonat_e_hequr_nuk_shfaqen) ... ok
-test_eksporti_perdor_parametrat_e_ekzekutimit (testet.test_gui.TestGui.test_eksporti_perdor_parametrat_e_ekzekutimit) ... ok
-test_importi_dhe_ndryshimi_manual_i_burimit (testet.test_gui.TestGui.test_importi_dhe_ndryshimi_manual_i_burimit) ... ok
-test_importi_i_pavlefshem_ruan_sekuencen (testet.test_gui.TestGui.test_importi_i_pavlefshem_ruan_sekuencen) ... ok
+test_gjatesia_perditesohet_nga_sekuenca (testet.test_gui.TestGui.test_gjatesia_perditesohet_nga_sekuenca) ... ok
 test_mbyllja_pret_ndalimin_e_punes (testet.test_gui.TestGui.test_mbyllja_pret_ndalimin_e_punes) ... ok
 test_memoria_e_deshtuar_ruan_rezultatet_dhe_pamjen (testet.test_gui.TestGui.test_memoria_e_deshtuar_ruan_rezultatet_dhe_pamjen) ... ok
 test_ndalo_ruan_rezultatet_e_pjesshme (testet.test_gui.TestGui.test_ndalo_ruan_rezultatet_e_pjesshme) ... ok
+test_parametrat_e_ndryshuar_nuk_prekin_rezultatin (testet.test_gui.TestGui.test_parametrat_e_ndryshuar_nuk_prekin_rezultatin) ... ok
+test_sekuenca_e_pavlefshme_nuk_nis_punen (testet.test_gui.TestGui.test_sekuenca_e_pavlefshme_nuk_nis_punen) ... ok
 test_matja_nuk_nis_pas_ndalimit (testet.test_matja.TestMatja.test_matja_nuk_nis_pas_ndalimit) ... ok
 test_ndalimi_mbyll_procesin_e_matjes (testet.test_matja.TestMatja.test_ndalimi_mbyll_procesin_e_matjes) ... ok
 test_algoritmet (testet.test_proteina.TestProteina.test_algoritmet) ... ok
@@ -62,12 +62,12 @@ test_fasta_refuzon_te_dhena_te_pasakta (testet.test_te_dhenat.TestTeDhenat.test_
 test_shembujt_e_repos_perputhen (testet.test_te_dhenat.TestTeDhenat.test_shembujt_e_repos_perputhen) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 9.369s
+Ran 60 tests in 10.496s
 
 OK
 Kaluan: 180 struktura, 36 përmbledhje, 18 referenca, 18 prova width, 9 PNG dhe hash-et.
 Kontrolli përfundoi me sukses. Eksperimentet nuk u riekzekutuan dhe të dhënat nuk u mbishkruan.
 ----------------------------------------------------------------------
-Ran 6 tests in 5.706s
+Ran 6 tests in 6.611s
 
 OK

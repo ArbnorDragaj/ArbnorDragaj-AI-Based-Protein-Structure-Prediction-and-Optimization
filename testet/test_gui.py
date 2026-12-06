@@ -1,13 +1,11 @@
-"""Kontrolle integrimi për importin, eksportin dhe parametrat e rezultateve."""
-import json
-import tempfile
+"""Kontrolle integrimi për GUI-në, inputet, ndalimin dhe pamjen 3D."""
 import time
 import tkinter as tk
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 from aplikacioni.main import Aplikacioni
 from aplikacioni.grafiket import hap_konvergjencen
+from aplikacioni.proteina import energjia
 
 
 class TestGui(unittest.TestCase):
@@ -25,14 +23,11 @@ class TestGui(unittest.TestCase):
             self.root.update_idletasks()
             self.root.destroy()
 
-    def test_importi_dhe_ndryshimi_manual_i_burimit(self):
-        record={'id':'shembull','sekuenca':'AAAA','skedari':'input.fa'}
-        with patch('aplikacioni.main.zgjidh_sekuencen',return_value=record):
-            self.app.importo()
+    def test_gjatesia_perditesohet_nga_sekuenca(self):
+        self.app.fushat['sekuenca'].set('AAAA')
         self.assertEqual(self.app.fushat['gjatesia'].get(),'4')
-        self.assertEqual(self.app.burimi,record)
-        self.app.fushat['sekuenca'].set('AAAD')
-        self.assertIsNone(self.app.burimi)
+        self.app.fushat['sekuenca'].set('AVILMFWY')
+        self.assertEqual(self.app.fushat['gjatesia'].get(),'8')
 
     def test_ndalo_ruan_rezultatet_e_pjesshme(self):
         self.app.fushat['tentativa'].set('10000000')
@@ -68,31 +63,29 @@ class TestGui(unittest.TestCase):
         self.assertTrue(closed)
         self.assertFalse(self.app.worker.is_alive())
 
-    def test_importi_i_pavlefshem_ruan_sekuencen(self):
-        original=self.app.fushat['sekuenca'].get()
-        with patch('aplikacioni.main.zgjidh_sekuencen',side_effect=ValueError('prove')), patch('aplikacioni.main.messagebox.showerror') as error:
-            self.app.importo()
+    def test_sekuenca_e_pavlefshme_nuk_nis_punen(self):
+        self.app.fushat['sekuenca'].set('AAAX')
+        with patch('aplikacioni.main.messagebox.showerror') as error:
+            self.app.nis()
             error.assert_called_once()
-        self.assertEqual(self.app.fushat['sekuenca'].get(),original)
+        self.assertFalse(self.app.ne_pune)
+        self.assertIsNone(self.app.worker)
+        self.assertEqual(self.app.rezultatet,[])
 
-    def test_eksporti_perdor_parametrat_e_ekzekutimit(self):
+    def test_parametrat_e_ndryshuar_nuk_prekin_rezultatin(self):
         self.app.fushat['sekuenca'].set('AAAA')
         self.app.fushat['tentativa'].set('100')
         with patch('aplikacioni.main.messagebox.showerror') as error:
             self.app.nis()
             self.app.fushat['pesha'].set('2')
             deadline=time.monotonic()+15
-            while not self.app.rezultatet and time.monotonic()<deadline:
+            while self.app.ne_pune and time.monotonic()<deadline:
                 self.root.update();time.sleep(.01)
             error.assert_not_called()
         self.assertEqual(len(self.app.rezultatet),2)
-        with tempfile.TemporaryDirectory() as temporary:
-            p=Path(temporary)/'rezultatet.json'
-            with patch('aplikacioni.main.filedialog.asksaveasfilename',return_value=str(p)):
-                self.app.eksporto()
-            data=json.loads(p.read_text(encoding='utf-8'))
-            self.assertEqual(data['parametrat']['pesha'],1)
-            self.assertEqual(data['rezultatet'][0]['sekuenca'],'AAAA')
+        self.assertEqual(self.app.konfigurimi['pesha'],1)
+        for result in self.app.rezultatet:
+            self.assertEqual(result.energjia,energjia(result.sekuenca,result.pikat,1))
         window=hap_konvergjencen(self.root,self.app.rezultatet)
         self.root.update()
         self.assertTrue(window.winfo_exists())

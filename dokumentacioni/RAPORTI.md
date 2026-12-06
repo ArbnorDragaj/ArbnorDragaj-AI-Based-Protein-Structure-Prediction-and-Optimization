@@ -58,12 +58,12 @@ Tabela gjenerohet nga të dhënat reale. Për interpretim përdoren bashkë ener
 
 | Familja | Algoritmi | E më e mirë | E mesatare | Koha mesatare (s) | Peak Python mesatar (KiB) | Plotësime rezervë / 5 |
 |---|---|---:|---:|---:|---:|---:|
-| hidrofobike | SA | -66 | -60.00 | 0.7780 | 61.5 | 0 |
-| hidrofobike | Beam | -30 | -30.00 | 0.1859 | 294.0 | 5 |
-| përzier | SA | -27 | -23.40 | 0.6553 | 62.1 | 0 |
-| përzier | Beam | -14 | -14.00 | 0.1594 | 312.4 | 5 |
-| polare | SA | 0 | 0.00 | 0.7657 | 55.9 | 0 |
-| polare | Beam | 0 | 0.00 | 0.1461 | 318.9 | 5 |
+| hidrofobike | SA | -66 | -60.00 | 0.8181 | 61.5 | 0 |
+| hidrofobike | Beam | -30 | -30.00 | 0.2337 | 294.0 | 5 |
+| përzier | SA | -27 | -23.40 | 0.7438 | 62.1 | 0 |
+| përzier | Beam | -14 | -14.00 | 0.1953 | 312.4 | 5 |
+| polare | SA | 0 | 0.00 | 1.0967 | 55.9 | 0 |
+| polare | Beam | 0 | 0.00 | 0.1999 | 318.9 | 5 |
 
 ## Verifikimi dhe kufizimet
 

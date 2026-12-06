@@ -198,7 +198,7 @@ Nëntë grafikët përfshijnë energjinë, kohën, memorien, kandidatët, konver
 
 ## Sekuenca nga CSV / FASTA dhe dataset-e lokale
 
-GUI-ja pranon sekuencën manualisht. Butonat e importimit dhe eksportimit janë hequr sipas kërkesës; pamja 3D, zoom-i, krahasimi dhe konvergjenca ruhen.
+GUI-ja pranon sekuencën manualisht. Butonat e importimit dhe eksportimit dhe implementimi i tyre i papërdorur janë hequr; pamja 3D, zoom-i, krahasimi dhe konvergjenca ruhen. Importi/eksporti nga terminali mbetet i disponueshëm.
 
 Leximi CSV/FASTA dhe eksporti mbeten mjete nga terminali. CSV përdor kolonën `sequence`, `seq` ose `sekuenca`; `id`, `pdb_id` ose `name` japin identifikuesin. FASTA përdor tituj `>` dhe mund të ketë sekuenca në disa rreshta. Inputet jashtë 20 aminoacideve refuzohen pa shkurtim. Gabimet e parserit CSV shfaqen si gabime të kuptueshme; për fusha shumë të gjata rekomandohet FASTA.
 
