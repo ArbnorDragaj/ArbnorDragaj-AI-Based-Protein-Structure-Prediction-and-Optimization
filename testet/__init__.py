@@ -1,0 +1,1 @@
+"""Testet automatike të projektit."""

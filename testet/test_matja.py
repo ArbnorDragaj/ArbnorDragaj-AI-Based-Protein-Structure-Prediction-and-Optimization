@@ -1,6 +1,6 @@
 import threading
 import unittest
-from matja import mat_memorien
+from aplikacioni.matja import mat_memorien
 
 
 class TestMatja(unittest.TestCase):

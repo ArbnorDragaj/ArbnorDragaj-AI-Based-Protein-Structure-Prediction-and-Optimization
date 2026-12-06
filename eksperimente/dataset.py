@@ -6,10 +6,10 @@ import io
 import json
 from itertools import islice
 from pathlib import Path
-from te_dhenat import lexo_sekuencat
-from proteina import simulated_annealing, beam_search, kontrollo_parametrat
-from matja import mat_memorien
-from eksportimi import eksporto_json, shkruaj_atomik
+from aplikacioni.te_dhenat import lexo_sekuencat
+from aplikacioni.proteina import simulated_annealing, beam_search, kontrollo_parametrat
+from aplikacioni.matja import mat_memorien
+from aplikacioni.eksportimi import eksporto_json, shkruaj_atomik
 
 
 def sha256(path):

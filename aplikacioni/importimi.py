@@ -2,7 +2,7 @@
 from itertools import islice
 import tkinter as tk
 from tkinter import ttk, filedialog
-from te_dhenat import lexo_sekuencat
+from aplikacioni.te_dhenat import lexo_sekuencat
 
 
 def zgjidh_sekuencen(parent):

@@ -1,5 +1,5 @@
 import unittest
-from proteina import sekuenca_e_sakte, valide, energjia, zinxhiri, rrotullo, simulated_annealing, beam_search
+from aplikacioni.proteina import sekuenca_e_sakte, valide, energjia, zinxhiri, rrotullo, simulated_annealing, beam_search
 
 class TestProteina(unittest.TestCase):
     def test_sekuenca(self):

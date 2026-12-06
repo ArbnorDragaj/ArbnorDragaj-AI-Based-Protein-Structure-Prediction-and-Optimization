@@ -1,9 +1,9 @@
 """Krahaso dy algoritmet nga terminali, pa Tkinter ose Matplotlib."""
 import argparse
 from pathlib import Path
-from proteina import simulated_annealing, beam_search, kontrollo_parametrat
-from matja import mat_memorien
-from eksportimi import eksporto_json, eksporto_koordinatat
+from aplikacioni.proteina import simulated_annealing, beam_search, kontrollo_parametrat
+from aplikacioni.matja import mat_memorien
+from aplikacioni.eksportimi import eksporto_json, eksporto_koordinatat
 
 
 def krahaso(s, folder, pesha=1, buxheti=3000, sekonda=1, beam=20, seed=42, memoria=True):

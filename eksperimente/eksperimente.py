@@ -11,9 +11,9 @@ from statistics import mean, stdev
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from proteina import simulated_annealing, beam_search, valide, energjia
-from matja import mat_memorien
-from referenca import krijo_referencat
+from aplikacioni.proteina import simulated_annealing, beam_search, valide, energjia
+from aplikacioni.matja import mat_memorien
+from eksperimente.referenca import krijo_referencat
 
 GJATESITE = (6, 10, 18, 30, 60, 100)
 FAMILJET = {'hidrofobike':'AVILMFWYC', 'përzier':'ACDEFGHIKLMNPQRSTVWY', 'polare':'DEGHKNPQRST'}
@@ -122,7 +122,7 @@ def grafiket(folder, rows, histories, references, widths):
 
 
 def main():
-    folder=Path(__file__).resolve().parent/'rezultate'
+    folder=Path(__file__).resolve().parents[1]/'rezultate'
     folder.mkdir(exist_ok=True)
     rows, histories = [], []
     for family, model in FAMILJET.items():
@@ -204,7 +204,7 @@ if __name__=='__main__':
     parser.add_argument('--vetem-grafiket', action='store_true', help='Vizato përsëri nga matjet e ruajtura.')
     args=parser.parse_args()
     if args.vetem_grafiket:
-        rigjenero_grafiket(Path(__file__).resolve().parent/'rezultate')
+        rigjenero_grafiket(Path(__file__).resolve().parents[1]/'rezultate')
         print('Grafikët u rigjeneruan pa përsëritur matjet.')
     else:
         main()

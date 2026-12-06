@@ -1,0 +1,1 @@
+"""Kodi kryesor i aplikacionit."""

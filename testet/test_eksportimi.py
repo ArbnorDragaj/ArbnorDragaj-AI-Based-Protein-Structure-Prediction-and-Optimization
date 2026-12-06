@@ -3,8 +3,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from eksportimi import eksporto_koordinatat, eksporto_json
-from proteina import beam_search
+from aplikacioni.eksportimi import eksporto_koordinatat, eksporto_json
+from aplikacioni.proteina import beam_search
 
 
 class TestEksportimi(unittest.TestCase):

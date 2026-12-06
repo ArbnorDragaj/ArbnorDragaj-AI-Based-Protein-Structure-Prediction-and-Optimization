@@ -2,8 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from dataset import ekzekuto_dataset, sha256
-from referenca import energjia_e_pavarur
+from eksperimente.dataset import ekzekuto_dataset, sha256
+from eksperimente.referenca import energjia_e_pavarur
 
 
 class TestDataset(unittest.TestCase):

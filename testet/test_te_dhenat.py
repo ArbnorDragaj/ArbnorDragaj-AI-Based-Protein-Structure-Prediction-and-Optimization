@@ -1,12 +1,12 @@
 import tempfile
 import unittest
 from pathlib import Path
-from te_dhenat import lexo_fasta, lexo_csv, lexo_sekuencat
+from aplikacioni.te_dhenat import lexo_fasta, lexo_csv, lexo_sekuencat
 
 
 class TestTeDhenat(unittest.TestCase):
     def test_shembujt_e_repos_perputhen(self):
-        folder=Path(__file__).resolve().parent/'shembuj'
+        folder=Path(__file__).resolve().parents[1]/'shembuj'
         csv_records=list(lexo_sekuencat(folder/'sekuenca.csv'))
         fasta_records=list(lexo_sekuencat(folder/'sekuenca.fasta'))
         self.assertEqual(csv_records,fasta_records)

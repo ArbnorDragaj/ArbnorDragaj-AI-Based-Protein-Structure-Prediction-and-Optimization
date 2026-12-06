@@ -33,7 +33,7 @@ Hibridi dhe kufizimet strukturore shtesë janë opsionale në kërkesat origjina
 6. Importo njërin nga skedarët `shembuj/sekuenca.*` dhe eksporto rezultatin si JSON/CSV.
 7. Provo **Ndalo** me buxhet të madh. Rezultati duhet të mbetet valid dhe të shënohet i pjesshëm.
 
-Shembujt e terminalit dhe dataset-it janë në README. Eksperimentet rigjenerohen me `eksperimente.py`; kjo mbishkruan artefaktet eksperimentale, ndërsa kontrolli i dorëzimit vetëm i lexon.
+Shembujt e terminalit dhe dataset-it janë në README. Eksperimentet rigjenerohen me `python -m eksperimente.eksperimente`; kjo mbishkruan artefaktet eksperimentale, ndërsa kontrolli i dorëzimit vetëm i lexon.
 
 ## Çfarë tregojnë rezultatet
 

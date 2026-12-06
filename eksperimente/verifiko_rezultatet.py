@@ -4,8 +4,8 @@ import json
 import math
 from pathlib import Path
 from statistics import mean, stdev
-from proteina import valide
-from referenca import energjia_e_pavarur, analizo_ekzakt
+from aplikacioni.proteina import valide
+from eksperimente.referenca import energjia_e_pavarur, analizo_ekzakt
 
 
 def kontrollo(folder):
@@ -61,4 +61,4 @@ def kontrollo(folder):
 
 
 if __name__=='__main__':
-    kontrollo(Path(__file__).resolve().parent/'rezultate')
+    kontrollo(Path(__file__).resolve().parents[1]/'rezultate')

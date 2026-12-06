@@ -1,7 +1,7 @@
 """Lexim i sekuencave lokale; nuk hiqen aminoacide të panjohura në heshtje."""
 import csv
 from pathlib import Path
-from proteina import sekuenca_e_sakte
+from aplikacioni.proteina import sekuenca_e_sakte
 
 
 def lexo_fasta(path):

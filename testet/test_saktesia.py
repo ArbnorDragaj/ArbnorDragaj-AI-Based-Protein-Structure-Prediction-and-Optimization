@@ -2,9 +2,9 @@
 import math
 import unittest
 import threading
-from proteina import energjia, beam_search, simulated_annealing, valide, ploteso_drejt
-from referenca import strukturat_ekzakte, energjia_e_pavarur, analizo_ekzakt
-from matja import mat_memorien
+from aplikacioni.proteina import energjia, beam_search, simulated_annealing, valide, ploteso_drejt
+from eksperimente.referenca import strukturat_ekzakte, energjia_e_pavarur, analizo_ekzakt
+from aplikacioni.matja import mat_memorien
 
 
 class TestSaktesia(unittest.TestCase):

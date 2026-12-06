@@ -34,12 +34,12 @@ SHPJEGIMET = {
 
 
 def hap_grafiket(parent):
-    folder = Path(__file__).resolve().parent / 'rezultate'
+    folder = Path(__file__).resolve().parents[1] / 'rezultate'
     te_pranishem = {emri: folder / skedari for emri, skedari in GRAFIKET.items()
                    if (folder / skedari).is_file()}
     if not te_pranishem:
         messagebox.showinfo('Grafikët mungojnë',
-                            'Ekzekuto eksperimente.py për të krijuar grafikët.', parent=parent)
+                            'Ekzekuto python -m eksperimente.eksperimente për të krijuar grafikët.', parent=parent)
         return
 
     dritarja = tk.Toplevel(parent)

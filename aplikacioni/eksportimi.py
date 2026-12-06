@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import os
 from pathlib import Path
 import tempfile
-from proteina import valide, sekuenca_e_sakte, energjia
+from aplikacioni.proteina import valide, sekuenca_e_sakte, energjia
 
 
 def shkruaj_atomik(path, text):

@@ -6,7 +6,7 @@ Struktura shfaqet në një dritare interaktive ku mund të rrotullohet me maus. 
 
 > **Kufizim:** ky është model edukativ i thjeshtuar HP në rrjetë kubike. Ai ilustron kërkimin dhe optimizimin; nuk është parashikim biologjik i saktë i strukturës reale të një proteine.
 
-Për dorëzim dhe demonstrim shih [DOREZIMI.md](DOREZIMI.md). Kërkesat origjinale ruhen te [KERKESAT_PROJEKTIT.txt](KERKESAT_PROJEKTIT.txt).
+Për dorëzim dhe demonstrim shih [DOREZIMI.md](dokumentacioni/DOREZIMI.md). Kërkesat origjinale ruhen te [KERKESAT_PROJEKTIT.txt](dokumentacioni/KERKESAT_PROJEKTIT.txt).
 
 ## Përmbajtja
 
@@ -94,7 +94,7 @@ Nëse mungon Tkinter, instalojeni nga paketat e sistemit për shpërndarjen tuaj
 
 Zmadhimi ndryshon vetëm kamerën; koordinatat, lidhjet dhe energjia e proteinës mbeten të njëjta. Boshtet X, Y, Z dhe rrjeta koordinative janë të dukshme. Rrota e mausit lejon zmadhim nga 0.6 deri në 1.8 herë kundrejt pamjes fillestare.
 
-Butoni **Grafikët e eksperimenteve** hap një dritare ku mund të zgjedhësh energjinë, kohën, memorien Python, kandidatët ose konvergjencën. Grafikët lexohen nga skedarët PNG në `rezultate/`; janë rezultate të eksperimenteve të ruajtura, jo të simulimit aktual. Për t'i përditësuar, ekzekuto `eksperimente.py` dhe hape përsëri dritaren e grafikëve. Me `eksperimente.py --vetem-grafiket` rivizaton grafikët nga të dhënat e ruajtura pa përsëritur matjet. Nëse mungojnë të gjithë grafikët, aplikacioni shfaq udhëzimin për krijimin e tyre.
+Butoni **Grafikët e eksperimenteve** hap një dritare ku mund të zgjedhësh energjinë, kohën, memorien Python, kandidatët ose konvergjencën. Grafikët lexohen nga skedarët PNG në `rezultate/`; janë rezultate të eksperimenteve të ruajtura, jo të simulimit aktual. Për t'i përditësuar, ekzekuto `python -m eksperimente.eksperimente` dhe hape përsëri dritaren e grafikëve. Me `python -m eksperimente.eksperimente --vetem-grafiket` rivizaton grafikët nga të dhënat e ruajtura pa përsëritur matjet. Nëse mungojnë të gjithë grafikët, aplikacioni shfaq udhëzimin për krijimin e tyre.
 
 Zgjedhësi ndryshon strukturën e shfaqur; nuk e nis algoritmin veçmas. Grafiku paraqet rezultatin përfundimtar, jo çdo lëvizje gjatë kërkimit.
 
@@ -168,13 +168,13 @@ Koha kryesore matet me `time.perf_counter()` pa vizatimin dhe pa `tracemalloc`. 
 Nga dosja e projektit në Windows:
 
 ```powershell
-.\.venv\Scripts\python.exe eksperimente.py
+.\.venv\Scripts\python.exe -m eksperimente.eksperimente
 ```
 
 Në Linux:
 
 ```bash
-.venv/bin/python eksperimente.py
+.venv/bin/python -m eksperimente.eksperimente
 ```
 
 Seria përdor gjatësi **6, 10, 18, 30, 60 dhe 100** dhe tri familje: hidrofobike, të përziera dhe polare. SA përdor pesë seed-e (1–5); Beam përsëritet pesë herë për matjen e ndryshimit kohor. Gjithsej **180 ekzekutime** me peshë 1, buxhet 3000, kufi 1 sekondë për algoritëm dhe Beam width 20. Rendi SA/Beam alternohet. Memoria riekzekutohet në proces të veçantë për çdo matje, me të njëjtin seed; mbetet matje e veçantë dhe mund të ketë numër tjetër kandidatëve për shkak të kufirit kohor.
@@ -193,7 +193,7 @@ Nëntë grafikët përfshijnë energjinë, kohën, memorien, kandidatët, konver
 **Riekzekutimi i eksperimenteve zëvendëson skedarët e gjeneruar në `rezultate/`.** Për verifikimin e të dhënave të ruajtura:
 
 ```powershell
-.\.venv\Scripts\python.exe verifiko_rezultatet.py
+.\.venv\Scripts\python.exe -m eksperimente.verifiko_rezultatet
 ```
 
 ## Sekuenca nga CSV / FASTA dhe dataset-e lokale
@@ -205,7 +205,7 @@ Përzgjedhësi i GUI-së paraqet deri në 500 sekuencat e para dhe njofton kur k
 Për një seri eksperimentesh nga dataset-i i shkarkuar, përdor:
 
 ```powershell
-.\.venv\Scripts\python.exe dataset.py dataset.csv --burimi "Emri dhe URL e dataset-it" --dalja rezultate_dataset_01 --numri 10 --seeds 1 2 3
+.\.venv\Scripts\python.exe -m eksperimente.dataset dataset.csv --burimi "Emri dhe URL e dataset-it" --dalja rezultate_dataset_01 --numri 10 --seeds 1 2 3
 ```
 
 Për një emër tjetër kolone përdor `--kolona emri_kolones`. Mund të caktosh `--pesha`, `--buxheti`, `--sekonda` dhe `--beam`. `--numri` zgjedh deri në N sekuencat e para; nuk shkurton aminoacidet. Dosja e daljes duhet të jetë e re. Ruhen CSV-ja e matjeve, JSON për strukturat/historitë, burimi i deklaruar, SHA-256 i skedarit dhe statusi i serisë. Matja e memories është ekzekutim i veçantë me seed-in përkatës. Beam ekzekutohet një herë për sekuencë në këtë mënyrë; kjo seri nuk zëvendëson pesë përsëritjet e protokollit kryesor.
@@ -225,7 +225,7 @@ Kontrolli i plotë me një komandë, përfshirë testet dhe verifikimin e artefa
 Në mjedis pa ekran përdor `kontrollo.py --pa-gui`. Kjo nuk rigjeneron eksperimente ose grafikë. Për krahasim direkt pa dritare dhe pa importe grafike:
 
 ```powershell
-.\.venv\Scripts\python.exe krahaso.py ACDEFGHIKLMNPQRSTVWY --dalja prova_terminali --buxheti 3000 --seed 42
+.\.venv\Scripts\python.exe -m aplikacioni.krahaso ACDEFGHIKLMNPQRSTVWY --dalja prova_terminali --buxheti 3000 --seed 42
 ```
 
 Dosja e daljes duhet të jetë e re; ruhen JSON me parametrat/rezultatet dhe CSV me koordinatat. Me `--pa-memorie` matja e memories anashkalohet shprehimisht. Rezultatet nga ndalimi manual janë të pjesshme dhe nuk duhen përzier me serinë standarde të benchmark-ut.
@@ -233,13 +233,13 @@ Dosja e daljes duhet të jetë e re; ruhen JSON me parametrat/rezultatet dhe CSV
 Në Windows:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe -m unittest discover -s testet -v
 ```
 
 Në Linux:
 
 ```bash
-.venv/bin/python -m unittest -v
+.venv/bin/python -m unittest discover -s testet -v
 ```
 
 Testet kontrollojnë inputin, vlefshmërinë, përplasjet, lidhjet e prishura, energjinë e katrorit me katër H, rrotullimet, rastet e shkurtra, rezervën, statistikat dhe riprodhueshmërinë e SA me të njëjtin seed.
@@ -247,35 +247,19 @@ Testet kontrollojnë inputin, vlefshmërinë, përplasjet, lidhjet e prishura, e
 ## Struktura e projektit
 
 ```text
-├── main.py             # Ndërfaqja dhe pamja interaktive 3D
-├── krahaso.py          # Krahasimi nga terminali pa GUI
-├── kontrollo.py        # Kontrolli i plotë për dorëzim
-├── DOREZIMI.md         # Përputhja me kërkesat dhe demonstrimi
-├── KERKESAT_PROJEKTIT.txt # Kërkesat e dhëna për projektin
-├── grafiket.py         # Shfaqja e grafikëve të ruajtur brenda aplikacionit
-├── te_dhenat.py        # Leximi i sekuencave CSV/FASTA
-├── importimi.py        # Zgjedhja e sekuencës nga GUI
-├── eksportimi.py       # Eksporti CSV/JSON i rezultateve
-├── dataset.py          # Eksperimente me skedar lokal dhe burim të deklaruar
-├── proteina.py         # Modeli HP, energjia dhe dy algoritmet
-├── matja.py            # Matja e memories në proces të veçantë
-├── eksperimente.py     # Eksperimentet dhe grafikët
-├── test_proteina.py    # Testet bazë me unittest
-├── test_saktesia.py    # Kontrollet algoritmike kundrejt enumerimit
-├── test_gui.py         # Importi, eksporti dhe parametrat e ekzekutimit
-├── test_te_dhenat.py   # Formatet CSV/FASTA dhe inputet invalide
-├── test_eksportimi.py  # Koordinatat dhe integriteti i eksportit
-├── test_dataset.py     # Ekzekutimi dhe prejardhja e dataset-it
-├── test_matja.py       # Ndalimi i procesit të memories
-├── test_cli.py         # Ekzekutimi pa biblioteka grafike
-├── referenca.py        # Optimumi dhe pruning-u global për raste të vogla
-├── verifiko_rezultatet.py # Verifikimi i të dhënave dhe strukturave të ruajtura
-├── requirements.txt    # Varësia Matplotlib
-├── RAPORTI.md          # Analiza dhe interpretimi
-└── rezultate/          # Tabela CSV dhe grafikët e ruajtur
+├── main.py                 # Nisja e GUI-së: python main.py
+├── kontrollo.py            # Kontrolli i plotë: python kontrollo.py
+├── aplikacioni/            # GUI, algoritmet, importi/eksporti dhe matja
+├── testet/                 # Të gjitha testet automatike
+├── eksperimente/           # Eksperimentet, dataset-et dhe referenca ekzakte
+├── dokumentacioni/         # Raporti, kërkesat dhe udhëzimi i dorëzimit
+├── rezultate/              # Tabelat, historitë dhe grafikët ekzistues
+├── shembuj/                # Shembuj CSV dhe FASTA
+├── requirements.txt
+└── README.md
 ```
 
-Për të kuptuar kodin, fillo me `proteina.py`, vazhdo me `main.py`, pastaj lexo `matja.py` dhe `eksperimente.py`. Analiza e kompleksitetit kohor dhe hapësinor është te [raporti](RAPORTI.md).
+Për të kuptuar kodin, fillo me `aplikacioni/proteina.py`, vazhdo me `aplikacioni/main.py`, pastaj lexo `aplikacioni/matja.py` dhe `eksperimente/eksperimente.py`. Skedari `main.py` në rrënjë shërben vetëm për nisjen e GUI-së. Analiza e kompleksitetit kohor dhe hapësinor është te [raporti](dokumentacioni/RAPORTI.md).
 
 ## Kufizimet
 

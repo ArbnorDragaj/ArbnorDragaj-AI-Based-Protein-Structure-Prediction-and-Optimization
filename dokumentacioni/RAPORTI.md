@@ -67,6 +67,6 @@ Tabela gjenerohet nga të dhënat reale. Për interpretim përdoren bashkë ener
 
 ## Verifikimi dhe kufizimet
 
-`python -m unittest -v` ekzekuton kontrollet e modelit dhe algoritmeve. `python verifiko_rezultatet.py` kontrollon koordinatat dhe energjinë e 180 rezultateve me llogaritje të pavarur, numëruesit, historitë monotone, përmbledhjet statistikore, 18 referencat dhe praninë e grafikëve. Të dhënat e plota ruhen, jo vetëm imazhet.
+`python -m unittest discover -s testet -v` ekzekuton kontrollet e modelit dhe algoritmeve. `python -m eksperimente.verifiko_rezultatet` kontrollon koordinatat dhe energjinë e 180 rezultateve me llogaritje të pavarur, numëruesit, historitë monotone, përmbledhjet statistikore, 18 referencat dhe praninë e grafikëve. Të dhënat e plota ruhen, jo vetëm imazhet.
 
 Këto kontrolle rrisin besueshmërinë, por nuk garantojnë mungesë absolute gabimesh. HP mbetet thjeshtim; SA/Beam nuk garantojnë optimum për rastet e përgjithshme. Kufizimet strukturore shtesë dhe hibridi janë opsionale në detyrë dhe nuk janë shtuar. Python dhe Matplotlib nuk zëvendësojnë algoritmet: kërkimi dhe modeli janë implementuar në projekt; Matplotlib vizaton.

@@ -2,7 +2,7 @@
 import csv
 from pathlib import Path
 
-from proteina import beam_search, simulated_annealing, sekuenca_e_sakte
+from aplikacioni.proteina import beam_search, simulated_annealing, sekuenca_e_sakte
 
 
 def strukturat_ekzakte(n):
@@ -79,4 +79,4 @@ def krijo_referencat(folder):
 
 
 if __name__ == '__main__':
-    print('Referenca të ruajtura:', len(krijo_referencat(Path(__file__).resolve().parent/'rezultate')))
+    print('Referenca të ruajtura:', len(krijo_referencat(Path(__file__).resolve().parents[1]/'rezultate')))

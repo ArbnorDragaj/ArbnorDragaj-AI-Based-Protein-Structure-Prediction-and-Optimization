@@ -6,8 +6,8 @@ import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from main import Aplikacioni
-from grafiket import hap_konvergjencen
+from aplikacioni.main import Aplikacioni
+from aplikacioni.grafiket import hap_konvergjencen
 
 
 class TestGui(unittest.TestCase):
@@ -27,7 +27,7 @@ class TestGui(unittest.TestCase):
 
     def test_importi_dhe_ndryshimi_manual_i_burimit(self):
         record={'id':'shembull','sekuenca':'AAAA','skedari':'input.fa'}
-        with patch('main.zgjidh_sekuencen',return_value=record):
+        with patch('aplikacioni.main.zgjidh_sekuencen',return_value=record):
             self.app.importo()
         self.assertEqual(self.app.fushat['gjatesia'].get(),'4')
         self.assertEqual(self.app.burimi,record)
@@ -39,7 +39,7 @@ class TestGui(unittest.TestCase):
         self.app.fushat['koha'].set('30')
         self.app.nis();self.app.ndalo()
         deadline=time.monotonic()+10
-        with patch('main.messagebox.showerror') as error:
+        with patch('aplikacioni.main.messagebox.showerror') as error:
             while self.app.ne_pune and time.monotonic()<deadline:
                 self.root.update();time.sleep(.01)
             error.assert_not_called()
@@ -70,7 +70,7 @@ class TestGui(unittest.TestCase):
 
     def test_importi_i_pavlefshem_ruan_sekuencen(self):
         original=self.app.fushat['sekuenca'].get()
-        with patch('main.zgjidh_sekuencen',side_effect=ValueError('prove')), patch('main.messagebox.showerror') as error:
+        with patch('aplikacioni.main.zgjidh_sekuencen',side_effect=ValueError('prove')), patch('aplikacioni.main.messagebox.showerror') as error:
             self.app.importo()
             error.assert_called_once()
         self.assertEqual(self.app.fushat['sekuenca'].get(),original)
@@ -78,7 +78,7 @@ class TestGui(unittest.TestCase):
     def test_eksporti_perdor_parametrat_e_ekzekutimit(self):
         self.app.fushat['sekuenca'].set('AAAA')
         self.app.fushat['tentativa'].set('100')
-        with patch('main.messagebox.showerror') as error:
+        with patch('aplikacioni.main.messagebox.showerror') as error:
             self.app.nis()
             self.app.fushat['pesha'].set('2')
             deadline=time.monotonic()+15
@@ -88,7 +88,7 @@ class TestGui(unittest.TestCase):
         self.assertEqual(len(self.app.rezultatet),2)
         with tempfile.TemporaryDirectory() as temporary:
             p=Path(temporary)/'rezultatet.json'
-            with patch('main.filedialog.asksaveasfilename',return_value=str(p)):
+            with patch('aplikacioni.main.filedialog.asksaveasfilename',return_value=str(p)):
                 self.app.eksporto()
             data=json.loads(p.read_text(encoding='utf-8'))
             self.assertEqual(data['parametrat']['pesha'],1)

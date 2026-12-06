@@ -4,12 +4,13 @@ import subprocess
 import sys
 import tracemalloc
 from pathlib import Path
-from proteina import simulated_annealing, beam_search
+from aplikacioni.proteina import simulated_annealing, beam_search
 
 def ekzekuto_procesin(command, ndalo=None):
     if ndalo is not None and ndalo.is_set():
         raise InterruptedError('Matja e memories u ndalua.')
-    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                          cwd=Path(__file__).resolve().parents[1]) as process:
         try:
             while True:
                 try:
@@ -39,7 +40,7 @@ def mat_memorien(emri, sekuenca, pesha, tentativa, sekonda, gjeresia, seed=42, *
         raise ValueError('Algoritmi duhet të jetë SA ose Beam.')
     kerkesa = json.dumps([emri, sekuenca, pesha, tentativa, sekonda, gjeresia, seed])
     try:
-        output = ekzekuto_procesin([sys.executable, str(Path(__file__).resolve()), kerkesa],ndalo)
+        output = ekzekuto_procesin([sys.executable, '-B', '-m', 'aplikacioni.matja', kerkesa],ndalo)
     except subprocess.CalledProcessError as error:
         lines = (error.stderr or '').strip().splitlines()
         detail = lines[-1] if lines else f'Procesi u mbyll me kodin {error.returncode}.'
